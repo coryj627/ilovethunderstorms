@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Night front hoodie product render</title>
+  <desc id="desc">Black hoodie with a glowing storm cloud motif and drawstrings.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d2d8e5"/>
+      <stop offset="100%" stop-color="#a4b4d5"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <path d="M300 200 Q450 110 600 200 L665 305 V730 H235 V305 Z" fill="#151b2b"/>
+  <path d="M360 275 Q450 210 540 275 Q520 360 450 360 Q380 360 360 275 Z" fill="#202a41"/>
+  <circle cx="430" cy="450" r="78" fill="#2b3858"/>
+  <circle cx="490" cy="445" r="92" fill="#34476d"/>
+  <circle cx="560" cy="455" r="70" fill="#2a3c5f"/>
+  <path d="M485 455 L525 395 L510 460 L552 445 L500 530 L513 475 L475 486 Z" fill="#d7ecff"/>
+  <line x1="420" y1="335" x2="390" y2="395" stroke="#f3f8ff" stroke-width="8" stroke-linecap="round"/>
+  <line x1="480" y1="332" x2="508" y2="394" stroke="#f3f8ff" stroke-width="8" stroke-linecap="round"/>
+</svg>

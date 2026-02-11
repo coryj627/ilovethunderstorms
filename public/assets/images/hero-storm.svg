@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
+  <title id="title">Electric thunderstorm over prairie</title>
+  <desc id="desc">Stylized night storm with lightning bolts and layered rain clouds over open fields.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1d42"/>
+      <stop offset="55%" stop-color="#1e3b72"/>
+      <stop offset="100%" stop-color="#22304d"/>
+    </linearGradient>
+    <linearGradient id="rain" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d94ff" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#a8c8ff" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="760" fill="url(#sky)"/>
+  <ellipse cx="270" cy="140" rx="220" ry="80" fill="#435f93" opacity="0.75"/>
+  <ellipse cx="520" cy="170" rx="260" ry="95" fill="#334f82" opacity="0.7"/>
+  <ellipse cx="830" cy="150" rx="280" ry="90" fill="#2a4675" opacity="0.8"/>
+  <ellipse cx="1050" cy="210" rx="220" ry="78" fill="#3f5f9b" opacity="0.55"/>
+
+  <path d="M120 325 L260 160 L210 315 L330 265 L190 520 L250 350 Z" fill="#e8f3ff" filter="url(#glow)"/>
+  <path d="M670 280 L760 150 L730 285 L820 245 L705 430 L742 310 Z" fill="#d9edff" filter="url(#glow)"/>
+  <path d="M890 318 L970 220 L938 330 L1010 300 L920 470 L948 360 Z" fill="#f5fbff" filter="url(#glow)"/>
+
+  <g stroke="url(#rain)" stroke-width="3" stroke-linecap="round">
+    <line x1="160" y1="260" x2="130" y2="500"/>
+    <line x1="220" y1="255" x2="190" y2="515"/>
+    <line x1="280" y1="290" x2="250" y2="560"/>
+    <line x1="370" y1="270" x2="340" y2="548"/>
+    <line x1="460" y1="280" x2="430" y2="560"/>
+    <line x1="560" y1="280" x2="528" y2="552"/>
+    <line x1="650" y1="260" x2="620" y2="530"/>
+    <line x1="730" y1="310" x2="700" y2="565"/>
+    <line x1="820" y1="260" x2="792" y2="528"/>
+    <line x1="920" y1="290" x2="890" y2="560"/>
+    <line x1="1000" y1="260" x2="972" y2="530"/>
+  </g>
+
+  <path d="M0 610 Q210 530 425 600 T840 575 T1200 620 L1200 760 L0 760 Z" fill="#2a3f56"/>
+  <path d="M0 650 Q230 590 460 650 T900 635 T1200 670 L1200 760 L0 760 Z" fill="#19273a" opacity="0.9"/>
+</svg>

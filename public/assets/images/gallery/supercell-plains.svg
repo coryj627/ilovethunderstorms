@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Supercell over flat plains</title>
+  <desc id="desc">A dramatic rotating storm cloud with lightning striking near a wheat field.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1b2f58"/>
+      <stop offset="100%" stop-color="#61779b"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#sky)"/>
+  <ellipse cx="400" cy="170" rx="340" ry="110" fill="#3f547c"/>
+  <ellipse cx="470" cy="230" rx="250" ry="90" fill="#2a436a"/>
+  <ellipse cx="520" cy="285" rx="170" ry="70" fill="#21365a"/>
+  <path d="M510 290 L570 170 L548 290 L615 268 L540 430 L560 325 Z" fill="#f0f9ff"/>
+  <rect y="450" width="900" height="170" fill="#41552e"/>
+  <g stroke="#c9d78c" stroke-width="3" opacity="0.45">
+    <line x1="0" y1="470" x2="900" y2="530"/>
+    <line x1="0" y1="500" x2="900" y2="560"/>
+    <line x1="0" y1="530" x2="900" y2="590"/>
+  </g>
+</svg>

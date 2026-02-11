@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">City thunderstorm deluge</title>
+  <desc id="desc">Lightning and heavy rain above a city skyline during a summer storm.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#09162f"/>
+      <stop offset="100%" stop-color="#3f5f95"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#sky)"/>
+  <ellipse cx="340" cy="170" rx="260" ry="90" fill="#324d78" opacity="0.9"/>
+  <ellipse cx="620" cy="180" rx="280" ry="100" fill="#28426c" opacity="0.85"/>
+  <path d="M200 280 L260 190 L240 285 L300 260 L225 400 L248 315 Z" fill="#eef7ff"/>
+  <path d="M640 300 L710 180 L680 305 L740 270 L665 440 L692 333 Z" fill="#f6fcff"/>
+  <g stroke="#8cb0ff" stroke-width="3" opacity="0.55">
+    <line x1="160" y1="240" x2="140" y2="470"/>
+    <line x1="220" y1="250" x2="200" y2="490"/>
+    <line x1="300" y1="255" x2="278" y2="512"/>
+    <line x1="430" y1="250" x2="408" y2="505"/>
+    <line x1="520" y1="250" x2="500" y2="500"/>
+    <line x1="620" y1="260" x2="596" y2="520"/>
+    <line x1="730" y1="250" x2="710" y2="510"/>
+  </g>
+  <g fill="#101b31">
+    <rect x="90" y="340" width="80" height="220"/>
+    <rect x="180" y="300" width="95" height="260"/>
+    <rect x="290" y="380" width="65" height="180"/>
+    <rect x="365" y="320" width="120" height="240"/>
+    <rect x="500" y="290" width="80" height="270"/>
+    <rect x="590" y="350" width="110" height="210"/>
+    <rect x="715" y="310" width="90" height="250"/>
+  </g>
+</svg>

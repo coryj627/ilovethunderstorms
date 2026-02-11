@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="title desc">
+  <title id="title">Mountain ridge lightning storm</title>
+  <desc id="desc">Late-evening storm crossing mountain ridges with violet lightning and mist.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1d1640"/>
+      <stop offset="100%" stop-color="#4e4b8f"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="620" fill="url(#sky)"/>
+  <ellipse cx="320" cy="180" rx="220" ry="90" fill="#4a4a86"/>
+  <ellipse cx="580" cy="200" rx="280" ry="110" fill="#3f3f79"/>
+  <path d="M440 290 L500 180 L475 300 L540 270 L465 435 L490 330 Z" fill="#fff3ff"/>
+  <path d="M580 310 L635 220 L616 315 L665 295 L612 420 L630 350 Z" fill="#fde7ff"/>
+  <path d="M0 450 L180 320 L330 420 L470 280 L620 440 L770 310 L900 430 L900 620 L0 620 Z" fill="#2d2a57"/>
+  <path d="M0 510 L140 410 L280 500 L430 360 L560 520 L720 390 L900 510 L900 620 L0 620 Z" fill="#171632"/>
+</svg>

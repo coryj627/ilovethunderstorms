@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Storm signal hat product render</title>
+  <desc id="desc">Charcoal cap with electric arc embroidery on the front panel.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d8dff3"/>
+      <stop offset="100%" stop-color="#96a7cc"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <ellipse cx="450" cy="430" rx="280" ry="220" fill="#1a223b"/>
+  <path d="M235 530 Q450 620 665 530 V440 Q450 350 235 440 Z" fill="#202d4f"/>
+  <path d="M170 560 Q450 730 730 560 Q450 600 170 560 Z" fill="#11182d"/>
+  <path d="M430 430 L470 370 L455 440 L500 425 L440 525 L454 460 L416 472 Z" fill="#84c3ff"/>
+  <path d="M350 410 Q450 365 550 410" stroke="#8ebeff" stroke-width="8" fill="none" stroke-linecap="round"/>
+</svg>

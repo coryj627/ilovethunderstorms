@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Storm watcher shirt product render</title>
+  <desc id="desc">Blue t-shirt with a lightning bolt and text saying Thunder Chaser Society.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#dae8ff"/>
+      <stop offset="100%" stop-color="#9dc2ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <path d="M280 190 L360 130 H540 L620 190 L700 260 L640 345 L580 300 V700 H320 V300 L260 345 L200 260 Z" fill="#1a3270"/>
+  <path d="M380 200 H520 V270 H380 Z" fill="#daf0ff"/>
+  <path d="M450 335 L495 270 L478 348 L530 332 L460 450 L475 370 L430 385 Z" fill="#ffe669"/>
+  <text x="450" y="530" text-anchor="middle" fill="#d9e8ff" font-family="Verdana, sans-serif" font-size="32" font-weight="700">THUNDER CHASER</text>
+  <text x="450" y="570" text-anchor="middle" fill="#d9e8ff" font-family="Verdana, sans-serif" font-size="28">SOCIETY</text>
+</svg>

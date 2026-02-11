@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 900" role="img" aria-labelledby="title desc">
+  <title id="title">Home lightning rod bundle render</title>
+  <desc id="desc">Metal lightning rod kit with grounding cable and mounting hardware.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6e0ec"/>
+      <stop offset="100%" stop-color="#98afcb"/>
+    </linearGradient>
+    <linearGradient id="steel" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#b9c8dc"/>
+      <stop offset="50%" stop-color="#f0f5ff"/>
+      <stop offset="100%" stop-color="#7d90ad"/>
+    </linearGradient>
+  </defs>
+  <rect width="900" height="900" fill="url(#bg)"/>
+  <rect x="440" y="140" width="22" height="500" rx="11" fill="url(#steel)"/>
+  <path d="M451 80 L478 140 H424 Z" fill="#9db4d3"/>
+  <circle cx="451" cy="640" r="44" fill="#7b8ea9"/>
+  <path d="M300 730 C350 650, 550 650, 600 730" stroke="#485c79" stroke-width="18" fill="none" stroke-linecap="round"/>
+  <rect x="270" y="730" width="360" height="40" rx="20" fill="#3b4f6f"/>
+  <circle cx="300" cy="750" r="18" fill="#6f84a4"/>
+  <circle cx="600" cy="750" r="18" fill="#6f84a4"/>
+  <path d="M200 320 L250 245 L232 325 L285 305 L225 405 L240 345 L195 358 Z" fill="#eff7ff"/>
+  <path d="M670 310 L720 240 L702 312 L748 295 L694 387 L706 334 L668 345 Z" fill="#eff7ff"/>
+</svg>
