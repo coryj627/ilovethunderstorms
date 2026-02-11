@@ -1,5 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
+import StormJournalSection from "@/app/components/StormJournalSection";
+import { BLOG_POSTS } from "@/data/blogPosts";
 
 const gallery = [
   {
@@ -16,28 +18,6 @@ const gallery = [
     src: "/assets/images/gallery/mountain-lightning.png",
     alt: "Purple storm clouds over mountain ridges with lightning.",
     caption: "Mountain ridge strikes at twilight."
-  }
-];
-
-const blogPosts = [
-  {
-    date: "January 4, 2026",
-    readTime: "5 min read",
-    title: "The Night the Porch Lights Flickered in Three States",
-    summary: "A playful recap of a multi-state thunder line that turned dinner plans into weather-watching parties."
-  },
-  {
-    date: "December 19, 2025",
-    readTime: "7 min read",
-    title: "How to Safely Storm-Chase Without Being a Chaos Goblin",
-    summary:
-      "A practical checklist for enjoying storms responsibly while keeping people, pets, and property safe."
-  },
-  {
-    date: "November 22, 2025",
-    readTime: "6 min read",
-    title: "Lightning Myths That Need to Retire",
-    summary: "Busting common misconceptions with data, references, and a little respectful storm humor."
   }
 ];
 
@@ -60,9 +40,6 @@ export default function HomePage() {
               Browse storm gear
             </Link>
           </div>
-          <p className="small">
-            PG-13 warning: there may be dramatic weather puns and emotionally intense cumulonimbus appreciation.
-          </p>
         </article>
 
         <figure className="hero-media panel image-card">
@@ -123,24 +100,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="blog-title">
-        <div className="section-head">
-          <h2 id="blog-title">From the Storm Journal</h2>
-          <Link href="/outreach">Pitch a storm story</Link>
-        </div>
-
-        <div className="blog-list">
-          {blogPosts.map((post) => (
-            <article key={post.title} className="card blog-post">
-              <p className="meta">
-                {post.date} • {post.readTime}
-              </p>
-              <h3>{post.title}</h3>
-              <p>{post.summary}</p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <StormJournalSection posts={BLOG_POSTS} />
 
       <section className="section">
         <aside className="callout" aria-label="Testing note">

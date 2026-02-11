@@ -54,16 +54,30 @@ const defaultMeta = {
 
 const toMonthIndex = (dateString) => new Date(dateString).getMonth();
 
-const compareBy = (a, b, key, direction) => {
-  let result = 0;
-
-  if (key === "name") {
-    result = collator.compare(a.name, b.name);
-  } else if (key === "startDate") {
-    result = new Date(a.startDate).getTime() - new Date(b.startDate).getTime();
-  } else {
-    result = (a[key] ?? 0) - (b[key] ?? 0);
+const toComparableValue = (storm, key) => {
+  switch (key) {
+    case "name":
+      return storm.name ?? "";
+    case "startDate":
+      return new Date(storm.startDate).getTime();
+    case "region":
+      return storm.region ?? "";
+    case "states":
+      return (storm.states || []).join(", ");
+    case "sourceType":
+      return storm.sourceType ?? "";
+    default:
+      return storm[key] ?? 0;
   }
+};
+
+const compareBy = (a, b, key, direction) => {
+  const aValue = toComparableValue(a, key);
+  const bValue = toComparableValue(b, key);
+  const result =
+    typeof aValue === "string" && typeof bValue === "string"
+      ? collator.compare(aValue, bValue)
+      : Number(aValue) - Number(bValue);
 
   return direction === "asc" ? result : -result;
 };
@@ -255,7 +269,7 @@ export default function StatsDashboard() {
         return { ...prev, direction: prev.direction === "asc" ? "desc" : "asc" };
       }
 
-      const direction = key === "name" || key === "startDate" ? "asc" : "desc";
+      const direction = ["name", "startDate", "region", "states", "sourceType"].includes(key) ? "asc" : "desc";
       return { key, direction };
     });
   };
@@ -634,8 +648,16 @@ export default function StatsDashboard() {
                     Start date
                   </button>
                 </th>
-                <th scope="col">Region</th>
-                <th scope="col">States</th>
+                <th scope="col" aria-sort={ariaSort("region")}>
+                  <button type="button" onClick={() => onTableSort("region")}>
+                    Region
+                  </button>
+                </th>
+                <th scope="col" aria-sort={ariaSort("states")}>
+                  <button type="button" onClick={() => onTableSort("states")}>
+                    States
+                  </button>
+                </th>
                 <th scope="col" aria-sort={ariaSort("peakRainfallIn")}>
                   <button type="button" onClick={() => onTableSort("peakRainfallIn")}>
                     Peak rainfall (in)
@@ -661,7 +683,11 @@ export default function StatsDashboard() {
                     Impact area (sq mi)
                   </button>
                 </th>
-                <th scope="col">Source</th>
+                <th scope="col" aria-sort={ariaSort("sourceType")}>
+                  <button type="button" onClick={() => onTableSort("sourceType")}>
+                    Source
+                  </button>
+                </th>
               </tr>
             </thead>
             <tbody>

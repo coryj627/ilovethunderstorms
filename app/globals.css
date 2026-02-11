@@ -730,3 +730,47 @@ hr {
     animation-iteration-count: 1 !important;
   }
 }
+
+.blog-post h3 a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-post h3 a:hover {
+  text-decoration: underline;
+}
+
+.blog-link {
+  display: inline-flex;
+  margin-top: 0.3rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgb(0 0 0 / 0.6);
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.modal-dialog {
+  width: min(640px, 100%);
+  max-height: calc(100vh - 2rem);
+  overflow: auto;
+}
+
+.modal-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.modal-head h3 {
+  margin: 0;
+}

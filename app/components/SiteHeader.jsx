@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 
 const navItems = [
   { href: "/", label: "Home" },
+  { href: "/blog", label: "Blog" },
   { href: "/stats", label: "Stats" },
-  { href: "/shop", label: "Ecommerce" },
+  { href: "/shop", label: "Shop" },
   { href: "/outreach", label: "Outreach" }
 ];
 
@@ -44,7 +45,10 @@ export default function SiteHeader() {
         <nav className="main-nav" aria-label="Primary">
           <ul>
             {navItems.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                item.href === "/"
+                  ? pathname === "/"
+                  : pathname === item.href || pathname.startsWith(`${item.href}/`);
               return (
                 <li key={item.href}>
                   <Link href={item.href} aria-current={isActive ? "page" : undefined}>

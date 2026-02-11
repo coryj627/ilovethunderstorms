@@ -11,6 +11,8 @@ A fully React + Next.js demo website designed for ongoing frontend QA and automa
 ## Routes
 
 - `/` marketing/blog-style landing page with storm gallery
+- `/blog` full storm journal archive page with all post content
+- `/blog/[slug]` storm journal post pages linked from the homepage cards
 - `/stats` interactive dashboard with filters, KPI cards, charts, and sortable data table
 - `/shop` ecommerce demo with cart interactions
 - `/order-confirmation` simulated checkout confirmation
@@ -30,6 +32,7 @@ A fully React + Next.js demo website designed for ongoing frontend QA and automa
 - Interactive SVG charts (bar + scatter)
 - Cart state in `localStorage` and checkout preview in `sessionStorage`
 - Accessible form validation with summary and field-level errors
+- Homepage story-pitch modal that routes to outreach confirmation (demo-only)
 - Responsive layout across desktop and mobile
 
 ## Accessibility

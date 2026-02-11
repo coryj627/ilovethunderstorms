@@ -159,7 +159,7 @@ export default function ShopClient() {
   return (
     <>
       <header className="page-intro">
-        <p className="kicker">Ecommerce demo</p>
+        <p className="kicker">Shop demo</p>
         <h1>Storm merch and lightning gear</h1>
         <p>
           Add items to cart, modify quantities, and test a complete checkout path. Orders are simulated only and are
