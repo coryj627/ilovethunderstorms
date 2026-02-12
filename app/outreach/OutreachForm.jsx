@@ -1,6 +1,5 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState } from "react";
 
 const initialValues = {
@@ -51,10 +50,10 @@ const validate = (values) => {
 };
 
 export default function OutreachForm() {
-  const router = useRouter();
   const summaryRef = useRef(null);
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
 
   const errorEntries = useMemo(() => Object.entries(errors), [errors]);
 
@@ -81,17 +80,13 @@ export default function OutreachForm() {
       return;
     }
 
-    const params = new URLSearchParams({
-      firstName: values.firstName.trim(),
-      topic: values.topic.trim()
-    });
-
-    router.push(`/outreach-confirmation?${params.toString()}`);
+    setSubmitted(true);
   };
 
   const onReset = () => {
     setValues(initialValues);
     setErrors({});
+    setSubmitted(false);
   };
 
   return (
@@ -105,6 +100,21 @@ export default function OutreachForm() {
         </p>
       </header>
 
+      {submitted ? (
+        <section className="panel card" aria-live="polite">
+          <h2>Message received ⚡</h2>
+          <p>
+            Our servers processed it for exactly 0.003 seconds before a precision lightning strike hit the data center
+            and your words were returned to the atmosphere. Gone. Beautifully gone.
+          </p>
+          <p className="hint">No data was stored, transmitted, or harmed in the making of this confirmation.</p>
+          <div className="inline-actions">
+            <button type="button" className="secondary" onClick={onReset}>
+              Send another
+            </button>
+          </div>
+        </section>
+      ) : (
       <section className="panel card" aria-labelledby="outreach-form-title">
         <h2 id="outreach-form-title">Contact details</h2>
 
@@ -293,6 +303,7 @@ export default function OutreachForm() {
           </div>
         </form>
       </section>
+      )}
     </>
   );
 }

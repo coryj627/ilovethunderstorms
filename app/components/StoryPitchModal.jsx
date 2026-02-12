@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { useRouter } from "next/navigation";
 
 const initialValues = {
   firstName: "",
@@ -35,10 +34,10 @@ const validate = (values) => {
 };
 
 export default function StoryPitchModal() {
-  const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
   const [values, setValues] = useState(initialValues);
   const [errors, setErrors] = useState({});
+  const [submitted, setSubmitted] = useState(false);
 
   const openButtonRef = useRef(null);
   const dialogRef = useRef(null);
@@ -83,6 +82,7 @@ export default function StoryPitchModal() {
   const closeModal = () => {
     setErrors({});
     setValues(initialValues);
+    setSubmitted(false);
     setIsOpen(false);
   };
 
@@ -137,13 +137,7 @@ export default function StoryPitchModal() {
       return;
     }
 
-    const params = new URLSearchParams({
-      firstName: values.firstName.trim(),
-      topic: values.topic.trim()
-    });
-
-    setIsOpen(false);
-    router.push(`/outreach-confirmation?${params.toString()}`);
+    setSubmitted(true);
   };
 
   return (
@@ -174,6 +168,16 @@ export default function StoryPitchModal() {
               </button>
             </header>
 
+            {submitted ? (
+              <div aria-live="polite">
+                <p>Pitch received. It was read by our algorithm, appreciated briefly, and vaporized in a precision lightning strike. That&apos;s the process. ⚡</p>
+                <p className="hint">No data was stored or transmitted.</p>
+                <div className="inline-actions">
+                  <button type="button" className="secondary" onClick={closeModal}>Close</button>
+                </div>
+              </div>
+            ) : (
+            <>
             <p id="storyPitchHelp" className="hint">
               Share your idea in demo mode. No data is stored.
             </p>
@@ -284,6 +288,8 @@ export default function StoryPitchModal() {
                 </button>
               </div>
             </form>
+            </>
+            )}
           </section>
         </div>
       ) : null}

@@ -178,9 +178,19 @@ export default function ShopClient() {
               <Image src={product.image} alt={product.alt} width={900} height={900} />
               <div className="stack">
                 <div>
-                  <p className="badge">{product.category}</p>
+                  <div className="product-badges">
+                    <p className="badge">{product.category}</p>
+                    {product.badge && <p className="badge badge-highlight">{product.badge}</p>}
+                  </div>
                   <h3>{product.name}</h3>
                   <p>{product.description}</p>
+                  {product.details && (
+                    <ul className="product-details">
+                      {product.details.map((detail) => (
+                        <li key={detail}>{detail}</li>
+                      ))}
+                    </ul>
+                  )}
                   <p className="price">{formatCurrency.format(product.price)}</p>
                 </div>
                 <div className="field">

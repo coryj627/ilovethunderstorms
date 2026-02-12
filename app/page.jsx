@@ -3,6 +3,7 @@ import Image from "next/image";
 import Callout from "@/app/components/Callout";
 import StormJournalSection from "@/app/components/StormJournalSection";
 import { getBlogPostSummaries } from "@/lib/blog";
+import { getActiveSevereThunderstormCount } from "@/lib/weatherAlerts";
 
 const gallery = [
   {
@@ -23,7 +24,10 @@ const gallery = [
 ];
 
 export default async function HomePage() {
-  const blogPosts = await getBlogPostSummaries();
+  const [blogPosts, alertCount] = await Promise.all([
+    getBlogPostSummaries(),
+    getActiveSevereThunderstormCount()
+  ]);
 
   return (
     <>
@@ -34,6 +38,13 @@ export default async function HomePage() {
           <p>
             Some people run from storms. We grab a porch chair, count between flash and boom, and whisper “that was
             glorious.” ILoveThunderStorms.com is your happy place for beautiful chaos.
+          </p>
+          <p className="hero-alert-count">
+            {alertCount === null
+              ? null
+              : alertCount === 0
+              ? "No active severe thunderstorm warnings right now. Enjoy the calm."
+              : `⚡ ${alertCount} active severe thunderstorm ${alertCount === 1 ? "warning" : "warnings"} across the U.S. right now`}
           </p>
           <div className="inline-actions">
             <Link className="button-link primary" href="/stats">
