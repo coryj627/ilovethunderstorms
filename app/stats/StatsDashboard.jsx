@@ -405,7 +405,7 @@ export default function StatsDashboard() {
             </select>
           </div>
 
-          <div className="field">
+          <div className="field field-wide">
             <label htmlFor="rainMin">Minimum peak rainfall (inches): {filters.rainMin}</label>
             <input
               id="rainMin"
