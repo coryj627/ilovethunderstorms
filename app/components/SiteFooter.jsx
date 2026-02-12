@@ -6,7 +6,7 @@ export default function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="site-footer-inner">
-        <p>© {year} ILoveThunderStorms.com</p>
+        <p>© {year} Starting Blind</p>
         <ul>
           <li>
             <Link href="/">Home</Link>

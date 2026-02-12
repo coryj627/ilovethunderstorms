@@ -125,7 +125,7 @@ export default function ShopClient() {
           <h2 id="products-title">Products</h2>
 
           <div className="shop-toolbar-actions">
-            <span className="badge">Generated art included</span>
+            <span className="badge">AI Generated Images</span>
 
             <div className="cart-popover-wrap" ref={popoverRef}>
               <button
