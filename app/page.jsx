@@ -89,7 +89,7 @@ export default async function HomePage() {
       <section className="section" aria-labelledby="storm-gallery">
         <div className="section-head">
           <h2 id="storm-gallery">Storm Gallery</h2>
-          <span className="badge">Free-use generated artwork</span>
+          <span className="badge">AI Generated Graphics</span>
         </div>
 
         <div className="grid grid-3">
@@ -106,9 +106,7 @@ export default async function HomePage() {
 
       <section className="section">
         <aside className="callout" aria-label="Testing note">
-          <strong>Built for test coverage:</strong> this demo intentionally includes data filtering, sorting, chart
-          rendering, cart manipulation, multi-step confirmations, and form validation for ongoing QA and automation
-          scenarios.
+        Built to assess test coverage: This is a demo site for development purposes only. Any relation or resemblence to existing people, places, products, services, or any existing copyrighted material is not intentional. Please be advised some interactions may behave as expected.
         </aside>
       </section>
     </>
