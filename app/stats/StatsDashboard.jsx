@@ -23,21 +23,13 @@ const formatNum = new Intl.NumberFormat("en-US");
 const formatOne = new Intl.NumberFormat("en-US", { maximumFractionDigits: 1, minimumFractionDigits: 1 });
 const collator = new Intl.Collator("en", { sensitivity: "base" });
 
-const sortMap = {
-  "lightning-desc": { key: "lightningStrikes", direction: "desc" },
-  "rain-desc": { key: "peakRainfallIn", direction: "desc" },
-  "brightness-desc": { key: "peakBrightnessLux", direction: "desc" },
-  "struck-desc": { key: "peopleStruck", direction: "desc" },
-  "area-desc": { key: "areaSqMiles", direction: "desc" },
-  "date-desc": { key: "startDate", direction: "desc" }
-};
+const defaultSort = { key: "lightningStrikes", direction: "desc" };
 
 const defaultFilters = {
   searchQuery: "",
   region: "all",
   month: "all",
   sourceType: "all",
-  sortBy: "lightning-desc",
   rainMin: 0,
   lightningMin: 0
 };
@@ -90,7 +82,7 @@ export default function StatsDashboard() {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const [filters, setFilters] = useState(defaultFilters);
-  const [activeSort, setActiveSort] = useState(sortMap[defaultFilters.sortBy]);
+  const [activeSort, setActiveSort] = useState(defaultSort);
   const [stormsData, setStormsData] = useState(STORM_DATA);
   const [dataMeta, setDataMeta] = useState(defaultMeta);
   const [loadingLiveData, setLoadingLiveData] = useState(true);
@@ -247,20 +239,12 @@ export default function StatsDashboard() {
       return;
     }
 
-    setFilters((prev) => {
-      const next = { ...prev, [name]: value };
-
-      if (name === "sortBy") {
-        setActiveSort(sortMap[value]);
-      }
-
-      return next;
-    });
+    setFilters((prev) => ({ ...prev, [name]: value }));
   };
 
   const resetFilters = () => {
     setFilters(defaultFilters);
-    setActiveSort(sortMap[defaultFilters.sortBy]);
+    setActiveSort(defaultSort);
   };
 
   const onTableSort = (key) => {
@@ -390,18 +374,6 @@ export default function StatsDashboard() {
               <option value="all">All sources</option>
               <option value="NOAA">NOAA / NWS live</option>
               <option value="Simulated">Simulated fallback</option>
-            </select>
-          </div>
-
-          <div className="field">
-            <label htmlFor="sortBy">Sort by</label>
-            <select id="sortBy" name="sortBy" value={filters.sortBy} onChange={onFilterChange}>
-              <option value="lightning-desc">Lightning strikes (high to low)</option>
-              <option value="rain-desc">Peak rainfall (high to low)</option>
-              <option value="brightness-desc">Peak brightness (high to low)</option>
-              <option value="struck-desc">People struck (high to low)</option>
-              <option value="area-desc">Impact area (high to low)</option>
-              <option value="date-desc">Latest date first</option>
             </select>
           </div>
 
