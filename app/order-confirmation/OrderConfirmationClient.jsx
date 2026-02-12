@@ -13,16 +13,22 @@ export default function OrderConfirmationClient() {
   const [resolved, setResolved] = useState(false);
 
   useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem("ilts-order-preview");
-      const parsed = raw ? JSON.parse(raw) : null;
-      setPreview(parsed && Array.isArray(parsed.items) ? parsed : null);
-    } catch {
-      setPreview(null);
-    }
+    const timeoutId = window.setTimeout(() => {
+      try {
+        const raw = sessionStorage.getItem("ilts-order-preview");
+        const parsed = raw ? JSON.parse(raw) : null;
+        setPreview(parsed && Array.isArray(parsed.items) ? parsed : null);
+      } catch {
+        setPreview(null);
+      }
 
-    sessionStorage.removeItem("ilts-order-preview");
-    setResolved(true);
+      sessionStorage.removeItem("ilts-order-preview");
+      setResolved(true);
+    }, 0);
+
+    return () => {
+      window.clearTimeout(timeoutId);
+    };
   }, []);
 
   return (

@@ -14,19 +14,31 @@ const navItems = [
 
 const themeStorageKey = "ilts-theme";
 
+const getInitialTheme = () => {
+  if (typeof window === "undefined") {
+    return "light";
+  }
+
+  try {
+    const savedTheme = localStorage.getItem(themeStorageKey);
+    if (savedTheme === "dark" || savedTheme === "light") {
+      return savedTheme;
+    }
+  } catch {
+    // Ignore storage access failures and fall back to system preference.
+  }
+
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+};
+
 export default function SiteHeader() {
   const pathname = usePathname();
-  const [theme, setTheme] = useState("light");
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
-    const root = document.documentElement;
-    const savedTheme = localStorage.getItem(themeStorageKey);
-    const systemTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    const initialTheme = savedTheme || systemTheme;
-
-    root.setAttribute("data-theme", initialTheme);
-    setTheme(initialTheme);
-  }, []);
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem(themeStorageKey, theme);
+  }, [theme]);
 
   const toggleTheme = () => {
     const nextTheme = theme === "dark" ? "light" : "dark";
@@ -65,10 +77,9 @@ export default function SiteHeader() {
             className="theme-toggle"
             type="button"
             onClick={toggleTheme}
-            aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
-            aria-pressed={theme === "dark"}
+            aria-label="Toggle color theme"
           >
-            {theme === "dark" ? "Light mode" : "Dark mode"}
+            Toggle theme
           </button>
         </div>
       </div>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SHOP_PRODUCTS } from "@/data/shopProducts";
 
 const storageKey = "ilts-cart";
@@ -16,12 +16,9 @@ const productsById = Object.fromEntries(SHOP_PRODUCTS.map((product) => [product.
 export default function CartClient() {
   const router = useRouter();
   const [cart, setCart] = useState({});
-  const [mounted, setMounted] = useState(false);
-  const [announcement, setAnnouncement] = useState("Your cart is currently empty.");
+  const hasHydratedRef = useRef(false);
 
   useEffect(() => {
-    setMounted(true);
-
     try {
       const raw = localStorage.getItem(storageKey);
       const parsed = raw ? JSON.parse(raw) : {};
@@ -30,16 +27,18 @@ export default function CartClient() {
       }
     } catch {
       setCart({});
+    } finally {
+      hasHydratedRef.current = true;
     }
   }, []);
 
   useEffect(() => {
-    if (!mounted) {
+    if (!hasHydratedRef.current) {
       return;
     }
 
     localStorage.setItem(storageKey, JSON.stringify(cart));
-  }, [cart, mounted]);
+  }, [cart]);
 
   const cartItems = useMemo(() => {
     return Object.entries(cart)
@@ -60,15 +59,10 @@ export default function CartClient() {
 
   const itemCount = useMemo(() => cartItems.reduce((sum, item) => sum + item.qty, 0), [cartItems]);
   const subtotal = useMemo(() => cartItems.reduce((sum, item) => sum + item.lineTotal, 0), [cartItems]);
-
-  useEffect(() => {
-    if (!itemCount) {
-      setAnnouncement("Your cart is currently empty.");
-      return;
-    }
-
-    setAnnouncement(`${itemCount} item${itemCount === 1 ? "" : "s"} in cart.`);
-  }, [itemCount]);
+  const announcement = useMemo(
+    () => (itemCount ? `${itemCount} item${itemCount === 1 ? "" : "s"} in cart.` : "Your cart is currently empty."),
+    [itemCount]
+  );
 
   const setItemQuantity = (productId, nextQty) => {
     setCart((prev) => {
@@ -90,7 +84,6 @@ export default function CartClient() {
 
   const checkout = () => {
     if (!cartItems.length) {
-      setAnnouncement("Add at least one item before checking out.");
       return;
     }
 

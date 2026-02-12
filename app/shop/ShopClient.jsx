@@ -21,14 +21,11 @@ const productsById = Object.fromEntries(SHOP_PRODUCTS.map((product) => [product.
 export default function ShopClient() {
   const [cart, setCart] = useState({});
   const [quantities, setQuantities] = useState(initialQuantities);
-  const [mounted, setMounted] = useState(false);
-  const [announcement, setAnnouncement] = useState("Your cart is currently empty.");
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const popoverRef = useRef(null);
+  const hasHydratedRef = useRef(false);
 
   useEffect(() => {
-    setMounted(true);
-
     try {
       const raw = localStorage.getItem(storageKey);
       const parsed = raw ? JSON.parse(raw) : {};
@@ -37,16 +34,18 @@ export default function ShopClient() {
       }
     } catch {
       setCart({});
+    } finally {
+      hasHydratedRef.current = true;
     }
   }, []);
 
   useEffect(() => {
-    if (!mounted) {
+    if (!hasHydratedRef.current) {
       return;
     }
 
     localStorage.setItem(storageKey, JSON.stringify(cart));
-  }, [cart, mounted]);
+  }, [cart]);
 
   const cartItems = useMemo(() => {
     return Object.entries(cart)
@@ -67,15 +66,10 @@ export default function ShopClient() {
 
   const itemCount = useMemo(() => cartItems.reduce((sum, item) => sum + item.qty, 0), [cartItems]);
   const subtotal = useMemo(() => cartItems.reduce((sum, item) => sum + item.lineTotal, 0), [cartItems]);
-
-  useEffect(() => {
-    if (!itemCount) {
-      setAnnouncement("Your cart is currently empty.");
-      return;
-    }
-
-    setAnnouncement(`${itemCount} item${itemCount === 1 ? "" : "s"} in cart.`);
-  }, [itemCount]);
+  const announcement = useMemo(
+    () => (itemCount ? `${itemCount} item${itemCount === 1 ? "" : "s"} in cart.` : "Your cart is currently empty."),
+    [itemCount]
+  );
 
   useEffect(() => {
     if (!isPopoverOpen) {
