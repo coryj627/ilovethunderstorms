@@ -327,9 +327,6 @@ export default function StatsDashboard() {
                 </option>
               ))}
             </select>
-            <p id="coverageYearHint" className="hint">
-              Available range is 2020 through {latestSelectableYear} based on currently accessible upstream data.
-            </p>
           </div>
 
           <div className="field field-search">
