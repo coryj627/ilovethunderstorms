@@ -1,12 +1,12 @@
-import { Caveat, Nunito } from "next/font/google";
+import { Coming_Soon, Nunito } from "next/font/google";
 import SiteFooter from "@/app/components/SiteFooter";
 import SiteHeader from "@/app/components/SiteHeader";
 import "./globals.css";
 
-const headingFont = Caveat({
+const headingFont = Coming_Soon({
   subsets: ["latin"],
   variable: "--font-heading",
-  weight: ["400", "600", "700"]
+  weight: ["400"]
 });
 
 const bodyFont = Nunito({
