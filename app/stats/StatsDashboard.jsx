@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { STORM_DATA } from "@/data/stormData";
+import Callout from "@/app/components/Callout";
 
 const monthNames = [
   "January",
@@ -86,6 +87,7 @@ export default function StatsDashboard() {
   const [stormsData, setStormsData] = useState(STORM_DATA);
   const [dataMeta, setDataMeta] = useState(defaultMeta);
   const [loadingLiveData, setLoadingLiveData] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(false);
   const requestVersionRef = useRef(0);
 
   const selectedYear = useMemo(() => {
@@ -290,8 +292,7 @@ export default function StatsDashboard() {
       </header>
 
       <section className="section">
-        <div className="callout" aria-live="polite">
-          <strong>{dataMeta.liveSourceConnected ? "Live data connected." : "Fallback mode active."}</strong>{" "}
+        <Callout label={dataMeta.liveSourceConnected ? "Live data connected." : "Fallback mode active."} aria-live="polite">
           {dataMeta.note} Coverage year: {dataMeta.coverageYear}. Coverage months:{" "}
           {(dataMeta.coverageMonths || []).map((month) => monthNames[month - 1]?.slice(0, 3)).join(", ")}. Live storms
           imported: {dataMeta.liveStormCount}. Active severe thunderstorm warnings now:{" "}
@@ -306,11 +307,18 @@ export default function StatsDashboard() {
               {loadingLiveData ? "Refreshing..." : "Refresh live data"}
             </button>
           </div>
-        </div>
+        </Callout>
       </section>
 
-      <section className="panel card" aria-labelledby="filters-title">
-        <h2 id="filters-title">Filters and controls</h2>
+      <section className="panel card filters-panel" aria-labelledby="filters-title">
+        <div className="filters-header">
+          <h2 id="filters-title">Filters and controls</h2>
+          <a className="filters-toggle" href="#" onClick={(e) => { e.preventDefault(); setFiltersOpen((o) => !o); }} aria-expanded={filtersOpen}>
+            {filtersOpen ? "▼" : "▶"}
+          </a>
+        </div>
+        {filtersOpen && (
+          <>
         <form className="filters" aria-describedby="filter-help" onChange={onFilterChange}>
           <div className="field">
             <label htmlFor="coverageYear">Coverage year</label>
@@ -413,6 +421,8 @@ export default function StatsDashboard() {
         <p id="filter-help" className="hint">
           All dashboard values, charts, and the storms table below update immediately based on your selected filters.
         </p>
+          </>
+        )}
       </section>
 
       <section className="section" aria-labelledby="kpi-title">

@@ -452,6 +452,39 @@ h3 {
   box-shadow: var(--sketch-shadow-sm);
 }
 
+.callout-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.callout-chevron {
+  font-size: 0.75rem;
+}
+
+.filters-toggle {
+  font-size: 0.9rem;
+  text-decoration: none;
+  line-height: 1;
+}
+
+.callout-body {
+  margin-top: 0.6rem;
+}
+
+.filters-panel .filters-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.filters-panel .filters-header h2 {
+  margin: 0;
+}
+
 .filters {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));

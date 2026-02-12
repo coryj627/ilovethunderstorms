@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import Callout from "@/app/components/Callout";
 import StormJournalSection from "@/app/components/StormJournalSection";
 import { getBlogPostSummaries } from "@/lib/blog";
 
@@ -96,9 +97,9 @@ export default async function HomePage() {
       <StormJournalSection posts={blogPosts} />
 
       <section className="section">
-        <aside className="callout" aria-label="Testing note">
-        Built to assess test coverage: This is a demo site for development purposes only. Any relation or resemblence to existing people, places, products, services, or any existing copyrighted material is not intentional. Please be advised some interactions may behave as expected.
-        </aside>
+        <Callout label="Testing note">
+          Built to assess test coverage: This is a demo site for development purposes only. Any relation or resemblence to existing people, places, products, services, or any existing copyrighted material is not intentional. Please be advised some interactions may behave as expected.
+        </Callout>
       </section>
     </>
   );
