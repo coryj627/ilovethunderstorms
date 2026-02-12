@@ -1,15 +1,15 @@
-import { Bricolage_Grotesque, Source_Sans_3 } from "next/font/google";
+import { Caveat, Nunito } from "next/font/google";
 import SiteFooter from "@/app/components/SiteFooter";
 import SiteHeader from "@/app/components/SiteHeader";
 import "./globals.css";
 
-const headingFont = Bricolage_Grotesque({
+const headingFont = Caveat({
   subsets: ["latin"],
   variable: "--font-heading",
-  weight: ["500", "700", "800"]
+  weight: ["400", "600", "700"]
 });
 
-const bodyFont = Source_Sans_3({
+const bodyFont = Nunito({
   subsets: ["latin"],
   variable: "--font-body",
   weight: ["400", "600", "700"]

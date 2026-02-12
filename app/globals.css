@@ -10,13 +10,17 @@
   --accent-strong: #0c30b8;
   --button-text: #ffffff;
   --accent-soft: #c8d6ff;
+  --accent-warm: #c47900;
+  --accent-warm-soft: #fff3cd;
   --danger: #b6254a;
   --success: #0f6a42;
   --border: #c6d4f0;
   --shadow: 0 12px 30px rgb(20 44 96 / 0.12);
-  --radius-lg: 20px;
-  --radius-md: 14px;
-  --radius-sm: 10px;
+  --sketch-shadow: 4px 4px 0 color-mix(in oklab, var(--border), transparent 10%);
+  --sketch-shadow-sm: 3px 3px 0 color-mix(in oklab, var(--border), transparent 20%);
+  --radius-lg: 18px;
+  --radius-md: 13px;
+  --radius-sm: 9px;
   --container: 1180px;
 }
 
@@ -32,10 +36,14 @@
   --accent-strong: #8db3ff;
   --button-text: #07132a;
   --accent-soft: #21396f;
+  --accent-warm: #ffd166;
+  --accent-warm-soft: #2d2200;
   --danger: #ff86a7;
   --success: #4ed39a;
   --border: #2a3e64;
   --shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+  --sketch-shadow: 4px 4px 0 color-mix(in oklab, var(--border), transparent 0%);
+  --sketch-shadow-sm: 3px 3px 0 color-mix(in oklab, var(--border), transparent 10%);
 }
 
 * {
@@ -51,12 +59,22 @@ body {
   margin: 0;
   min-height: 100vh;
   color: var(--text);
-  font-family: var(--font-body), "Source Sans 3", "Trebuchet MS", "Segoe UI", sans-serif;
+  font-family: var(--font-body), "Nunito", "Trebuchet MS", "Segoe UI", sans-serif;
   line-height: 1.6;
   background:
     radial-gradient(circle at 85% -10%, rgb(64 119 255 / 0.25), transparent 45%),
     radial-gradient(circle at 5% 15%, rgb(25 151 210 / 0.2), transparent 34%),
     linear-gradient(160deg, var(--bg), var(--bg-2));
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  opacity: 0.028;
+  pointer-events: none;
+  z-index: 9998;
 }
 
 a {
@@ -125,12 +143,12 @@ img {
 }
 
 .brand {
-  font-family: var(--font-heading), "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  font-size: 1.1rem;
-  font-weight: 800;
+  font-family: var(--font-heading), "Caveat", "Comic Sans MS", cursive;
+  font-size: 1.45rem;
+  font-weight: 700;
   color: var(--text);
   text-decoration: none;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.02em;
 }
 
 .brand span {
@@ -174,11 +192,12 @@ img {
 button,
 .button-link {
   font: inherit;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  padding: 0.62rem 1.05rem;
+  border: 2px solid transparent;
+  border-radius: 10px;
+  padding: 0.62rem 1.15rem;
   min-height: 44px;
   cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
 }
 
 .button,
@@ -188,12 +207,23 @@ button.primary,
   color: var(--button-text);
   font-weight: 700;
   text-decoration: none;
+  border-color: var(--accent-strong);
+  box-shadow: var(--sketch-shadow-sm);
 }
 
 .button:hover,
 button.primary:hover,
 .button-link.primary:hover {
   background: var(--accent-strong);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in oklab, var(--accent-strong), transparent 20%);
+}
+
+.button:active,
+button.primary:active,
+.button-link.primary:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
 }
 
 .button.secondary,
@@ -204,12 +234,22 @@ button.secondary,
   border-color: var(--border);
   font-weight: 700;
   text-decoration: none;
+  box-shadow: var(--sketch-shadow-sm);
 }
 
 .button.secondary:hover,
 button.secondary:hover,
 .button-link.secondary:hover {
   background: var(--surface-alt);
+  transform: translate(1px, 1px);
+  box-shadow: 2px 2px 0 color-mix(in oklab, var(--border), transparent 20%);
+}
+
+.button.secondary:active,
+button.secondary:active,
+.button-link.secondary:active {
+  transform: translate(3px, 3px);
+  box-shadow: none;
 }
 
 .theme-toggle {
@@ -217,6 +257,7 @@ button.secondary:hover,
   color: var(--text);
   border-color: var(--border);
   font-weight: 700;
+  box-shadow: var(--sketch-shadow-sm);
 }
 
 .site-main {
@@ -240,9 +281,9 @@ button.secondary:hover,
 
 .panel {
   background: color-mix(in oklab, var(--surface), transparent 8%);
-  border: 1px solid color-mix(in oklab, var(--border), transparent 18%);
+  border: 2px solid color-mix(in oklab, var(--border), transparent 5%);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow);
+  box-shadow: var(--sketch-shadow);
 }
 
 .hero-copy {
@@ -253,8 +294,8 @@ button.secondary:hover,
   text-transform: uppercase;
   letter-spacing: 0.08em;
   font-size: 0.82rem;
-  font-weight: 760;
-  color: var(--accent);
+  font-weight: 700;
+  color: var(--accent-warm);
   margin: 0 0 0.4rem;
 }
 
@@ -262,24 +303,24 @@ h1,
 h2,
 h3,
 h4 {
-  font-family: var(--font-heading), "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  font-family: var(--font-heading), "Caveat", "Comic Sans MS", cursive;
   line-height: 1.2;
   margin-top: 0;
   color: var(--text);
 }
 
 h1 {
-  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-size: clamp(2.4rem, 5vw, 4rem);
   margin-bottom: 0.7rem;
 }
 
 h2 {
-  font-size: clamp(1.4rem, 2.6vw, 2rem);
+  font-size: clamp(1.7rem, 3.2vw, 2.6rem);
   margin-bottom: 0.75rem;
 }
 
 h3 {
-  font-size: 1.2rem;
+  font-size: 1.45rem;
   margin-bottom: 0.4rem;
 }
 
@@ -321,9 +362,9 @@ h3 {
 
 .card {
   background: color-mix(in oklab, var(--surface), transparent 7%);
-  border: 1px solid color-mix(in oklab, var(--border), transparent 25%);
+  border: 2px solid color-mix(in oklab, var(--border), transparent 10%);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow);
+  box-shadow: var(--sketch-shadow);
   padding: 1rem;
 }
 
@@ -345,9 +386,9 @@ h3 {
 
 .metric-value {
   margin: 0.2rem 0 0;
-  font-size: clamp(1.5rem, 3.2vw, 2.3rem);
-  font-family: var(--font-heading), "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
-  font-weight: 780;
+  font-size: clamp(1.8rem, 3.8vw, 2.8rem);
+  font-family: var(--font-heading), "Caveat", "Comic Sans MS", cursive;
+  font-weight: 700;
 }
 
 .stack {
@@ -367,14 +408,30 @@ h3 {
   margin-bottom: 0.9rem;
 }
 
+.section-head h2 {
+  position: relative;
+}
+
+.section-head h2::after {
+  content: '';
+  display: block;
+  height: 3px;
+  width: 2.5rem;
+  background: var(--accent-warm);
+  margin-top: 0.2rem;
+  border-radius: 2px;
+}
+
 .badge {
   display: inline-block;
-  border-radius: 999px;
+  border-radius: 6px;
   background: var(--accent-soft);
   color: var(--text);
   padding: 0.22rem 0.6rem;
   font-size: 0.82rem;
   font-weight: 700;
+  border: 1.5px solid color-mix(in oklab, var(--border), transparent 10%);
+  box-shadow: 2px 2px 0 color-mix(in oklab, var(--border), transparent 25%);
 }
 
 .image-card {
@@ -388,10 +445,11 @@ h3 {
 }
 
 .callout {
-  border-left: 4px solid var(--accent);
+  border-left: 4px solid var(--accent-warm);
   padding: 0.9rem 1rem;
-  background: color-mix(in oklab, var(--accent-soft), var(--surface) 65%);
+  background: color-mix(in oklab, var(--accent-warm-soft), var(--surface) 70%);
   border-radius: var(--radius-sm);
+  box-shadow: var(--sketch-shadow-sm);
 }
 
 .filters {
@@ -417,10 +475,11 @@ textarea {
   font: inherit;
   color: var(--text);
   background: var(--surface);
-  border: 1px solid var(--border);
+  border: 2px solid var(--border);
   border-radius: var(--radius-sm);
   padding: 0.65rem 0.7rem;
   min-height: 44px;
+  box-shadow: 2px 2px 0 color-mix(in oklab, var(--border), transparent 35%);
 }
 
 textarea {
@@ -525,7 +584,7 @@ tr:nth-child(even) {
 }
 
 .price {
-  font-family: var(--font-heading), "Bricolage Grotesque", "Avenir Next", "Segoe UI", sans-serif;
+  font-family: var(--font-heading), "Caveat", "Comic Sans MS", cursive;
   font-size: 1.5rem;
   margin: 0.35rem 0;
 }
