@@ -290,7 +290,7 @@ export default function StatsDashboard() {
   const barStep = barInnerWidth / 12;
   const barWidth = barStep * 0.62;
 
-  const scatterMargin = { top: 20, right: 20, bottom: 50, left: 62 };
+  const scatterMargin = { top: 20, right: 20, bottom: 50, left: 76 };
   const scatterInnerWidth = width - scatterMargin.left - scatterMargin.right;
   const scatterInnerHeight = height - scatterMargin.top - scatterMargin.bottom;
 
@@ -589,9 +589,9 @@ export default function StatsDashboard() {
               Peak rainfall (inches)
             </text>
             <text
-              x="16"
+              x={scatterMargin.left / 2}
               y={height / 2}
-              transform={`rotate(-90 16 ${height / 2})`}
+              transform={`rotate(-90 ${scatterMargin.left / 2} ${height / 2})`}
               textAnchor="middle"
               fontSize="12"
               fill="currentColor"
