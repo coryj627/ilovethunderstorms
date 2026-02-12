@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import StormJournalSection from "@/app/components/StormJournalSection";
-import { BLOG_POSTS } from "@/data/blogPosts";
+import { getBlogPostSummaries } from "@/lib/blog";
 
 const gallery = [
   {
@@ -21,7 +21,9 @@ const gallery = [
   }
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const blogPosts = await getBlogPostSummaries();
+
   return (
     <>
       <section className="hero">
@@ -100,7 +102,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <StormJournalSection posts={BLOG_POSTS} />
+      <StormJournalSection posts={blogPosts} />
 
       <section className="section">
         <aside className="callout" aria-label="Testing note">

@@ -18,6 +18,9 @@ export default function SiteFooter() {
             <Link href="/shop">Shop</Link>
           </li>
           <li>
+            <Link href="/cart">Cart</Link>
+          </li>
+          <li>
             <Link href="/outreach">Outreach</Link>
           </li>
         </ul>

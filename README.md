@@ -14,7 +14,8 @@ A fully React + Next.js demo website designed for ongoing frontend QA and automa
 - `/blog` full storm journal archive page with all post content
 - `/blog/[slug]` storm journal post pages linked from the homepage cards
 - `/stats` interactive dashboard with filters, KPI cards, charts, and sortable data table
-- `/shop` ecommerce demo with cart interactions
+- `/shop` ecommerce demo with cart popover preview
+- `/cart` dedicated cart management and checkout page
 - `/order-confirmation` simulated checkout confirmation
 - `/outreach` validated outreach/contact form
 - `/outreach-confirmation` outreach submission confirmation
@@ -22,6 +23,8 @@ A fully React + Next.js demo website designed for ongoing frontend QA and automa
 ## Features included
 
 - Dark/light mode toggle persisted in `localStorage`
+- Markdown-first blog workflow using root-level `blog/*.mdx` files
+- MDX blog rendering compiled at build time for `/blog` and `/blog/[slug]`
 - Filtered storm dataset with NOAA-inspired + simulated 2025 data
 - Live data wiring for `/stats`:
   - NOAA/NWS Local Storm Reports via IEM API (March-November for selected year)
@@ -30,7 +33,8 @@ A fully React + Next.js demo website designed for ongoing frontend QA and automa
 - Year selector constrained to 2020 through current year minus one
   - Year selection persists in URL query params (for example `/stats?year=2022`)
 - Interactive SVG charts (bar + scatter)
-- Cart state in `localStorage` and checkout preview in `sessionStorage`
+- Cart state in `localStorage` with a shop popover preview and dedicated cart page
+- Checkout preview in `sessionStorage`
 - Accessible form validation with summary and field-level errors
 - Homepage story-pitch modal that routes to outreach confirmation (demo-only)
 - Responsive layout across desktop and mobile

@@ -1,14 +1,17 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { BLOG_POSTS, BLOG_POSTS_BY_SLUG } from "@/data/blogPosts";
+import { compileBlogPostComponent, getBlogPostBySlug, getBlogPostSlugs } from "@/lib/blog";
 
-export function generateStaticParams() {
-  return BLOG_POSTS.map((post) => ({ slug: post.slug }));
+export const dynamic = "force-static";
+
+export async function generateStaticParams() {
+  const slugs = await getBlogPostSlugs();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }) {
   const { slug } = await params;
-  const post = BLOG_POSTS_BY_SLUG[slug];
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     return {
@@ -24,11 +27,13 @@ export async function generateMetadata({ params }) {
 
 export default async function BlogPostPage({ params }) {
   const { slug } = await params;
-  const post = BLOG_POSTS_BY_SLUG[slug];
+  const post = await getBlogPostBySlug(slug);
 
   if (!post) {
     notFound();
   }
+
+  const Content = await compileBlogPostComponent(post.slug);
 
   return (
     <article className="panel card">
@@ -37,7 +42,11 @@ export default async function BlogPostPage({ params }) {
       <p className="meta">
         {post.date} • {post.readTime}
       </p>
-      <p>{post.body}</p>
+      {Content ? (
+        <div className="mdx-content">
+          <Content />
+        </div>
+      ) : null}
 
       <div className="inline-actions">
         <Link className="button-link secondary" href="/">

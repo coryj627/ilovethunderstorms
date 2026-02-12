@@ -1,12 +1,22 @@
 import Link from "next/link";
-import { BLOG_POSTS } from "@/data/blogPosts";
+import { compileBlogPostComponent, getAllBlogPosts } from "@/lib/blog";
 
 export const metadata = {
   title: "Storm Journal | ILoveThunderStorms",
   description: "Read every ILoveThunderStorms blog post in one place."
 };
 
-export default function BlogIndexPage() {
+export const dynamic = "force-static";
+
+export default async function BlogIndexPage() {
+  const posts = await getAllBlogPosts();
+  const postsWithContent = await Promise.all(
+    posts.map(async (post) => ({
+      ...post,
+      Content: await compileBlogPostComponent(post.slug)
+    }))
+  );
+
   return (
     <>
       <header className="page-intro">
@@ -20,19 +30,23 @@ export default function BlogIndexPage() {
       <section className="section" aria-labelledby="all-posts-title">
         <div className="section-head">
           <h2 id="all-posts-title">Complete archive</h2>
-          <span className="badge">{BLOG_POSTS.length} posts</span>
+          <span className="badge">{postsWithContent.length} posts</span>
         </div>
 
         <div className="stack">
-          {BLOG_POSTS.map((post) => (
-            <article key={post.slug} className="panel card" id={post.slug}>
+          {postsWithContent.map(({ slug, date, readTime, title, Content }) => (
+            <article key={slug} className="panel card" id={slug}>
               <p className="meta">
-                {post.date} • {post.readTime}
+                {date} • {readTime}
               </p>
-              <h3>{post.title}</h3>
-              <p>{post.body}</p>
+              <h3>{title}</h3>
+              {Content ? (
+                <div className="mdx-content">
+                  <Content />
+                </div>
+              ) : null}
               <div className="inline-actions">
-                <Link className="button-link secondary" href={`/blog/${post.slug}`}>
+                <Link className="button-link secondary" href={`/blog/${slug}`}>
                   Open single post
                 </Link>
               </div>
