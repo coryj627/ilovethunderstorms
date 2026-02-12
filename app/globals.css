@@ -546,10 +546,7 @@ td {
 }
 
 th {
-  position: sticky;
-  top: 0;
   background: var(--surface-alt);
-  z-index: 1;
   font-size: 0.92rem;
 }
 
@@ -795,6 +792,10 @@ hr {
 
   .filters {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .filters .field:last-child {
+    grid-column: 1 / -1;
   }
 
   .grid-4 {
