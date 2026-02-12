@@ -332,7 +332,7 @@ export default function StatsDashboard() {
             </p>
           </div>
 
-          <div className="field">
+          <div className="field field-search">
             <label htmlFor="searchQuery">Search by storm name or state</label>
             <input
               id="searchQuery"

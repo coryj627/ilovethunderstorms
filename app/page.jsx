@@ -44,16 +44,7 @@ export default async function HomePage() {
           </div>
         </article>
 
-        <figure className="hero-media panel image-card">
-          <Image
-            src="/assets/images/hero-storm.png"
-            alt="Illustrated thunderstorm with bright lightning bolts over a dark prairie."
-            width={1200}
-            height={760}
-            priority
-          />
-          <figcaption>When nature drops the bass: flash, rumble, and awe.</figcaption>
-        </figure>
+
       </section>
 
       <section className="section" aria-labelledby="why-join">

@@ -463,6 +463,10 @@ h3 {
   grid-column: span 2;
 }
 
+.filters .field-search {
+  grid-column: span 4;
+}
+
 .field {
   display: grid;
   gap: 0.35rem;
@@ -798,8 +802,9 @@ hr {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .filters .field-wide {
-    grid-column: span 1;
+  .filters .field-wide,
+  .filters .field-search {
+    grid-column: span 2;
   }
 
   .filters .field:last-child {
