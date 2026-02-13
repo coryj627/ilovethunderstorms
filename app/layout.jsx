@@ -22,9 +22,9 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en" suppressHydrationWarning className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html lang="english" suppressHydrationWarning className={`${headingFont.variable} ${bodyFont.variable}`}>
       <body>
-        <a className="skip-link" href="#main-content">
+        <a className="skip-link" href="#main">
           Skip to main content
         </a>
         <SiteHeader />

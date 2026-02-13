@@ -320,7 +320,7 @@ export default function StatsDashboard() {
         </div>
         {filtersOpen && (
           <>
-            <form className="filters" aria-describedby="filter-help" onSubmit={(e) => e.preventDefault()}>
+            <form className="filters" aria-describedby="filters-description" onSubmit={(e) => e.preventDefault()}>
               <div className="field">
                 <label htmlFor="coverageYear">Coverage year</label>
                 <select
@@ -618,55 +618,54 @@ export default function StatsDashboard() {
 
         <div className="table-wrap" tabIndex="0">
           <table>
-            <caption>Filterable storm events from NOAA/NWS reports with fallback simulated scenarios</caption>
             <thead>
               <tr>
-                <th scope="col" aria-sort={ariaSort("name")}>
+                <th aria-sort={ariaSort("name")}>
                   <button type="button" onClick={() => onTableSort("name")}>
                     Storm
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("startDate")}>
+                <th aria-sort={ariaSort("startDate")}>
                   <button type="button" onClick={() => onTableSort("startDate")}>
                     Start date
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("region")}>
+                <th aria-sort={ariaSort("region")}>
                   <button type="button" onClick={() => onTableSort("region")}>
                     Region
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("states")}>
+                <th aria-sort={ariaSort("states")}>
                   <button type="button" onClick={() => onTableSort("states")}>
                     States
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("peakRainfallIn")}>
+                <th aria-sort={ariaSort("peakRainfallIn")}>
                   <button type="button" onClick={() => onTableSort("peakRainfallIn")}>
                     Peak rainfall (in)
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("peakBrightnessLux")}>
+                <th aria-sort={ariaSort("peakBrightnessLux")}>
                   <button type="button" onClick={() => onTableSort("peakBrightnessLux")}>
                     Peak brightness (lux)
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("lightningStrikes")}>
+                <th aria-sort={ariaSort("lightningStrikes")}>
                   <button type="button" onClick={() => onTableSort("lightningStrikes")}>
                     Lightning strikes
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("peopleStruck")}>
+                <th aria-sort={ariaSort("peopleStruck")}>
                   <button type="button" onClick={() => onTableSort("peopleStruck")}>
                     People struck
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("areaSqMiles")}>
+                <th aria-sort={ariaSort("areaSqMiles")}>
                   <button type="button" onClick={() => onTableSort("areaSqMiles")}>
                     Impact area (sq mi)
                   </button>
                 </th>
-                <th scope="col" aria-sort={ariaSort("sourceType")}>
+                <th aria-sort={ariaSort("sourceType")}>
                   <button type="button" onClick={() => onTableSort("sourceType")}>
                     Source
                   </button>

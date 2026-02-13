@@ -119,7 +119,7 @@ export default function OutreachForm() {
         <h2 id="outreach-form-title">Contact details</h2>
 
         {errorEntries.length > 0 ? (
-          <div className="error-summary" role="alert" tabIndex="-1" ref={summaryRef}>
+          <div className="error-summary" tabIndex="-1" ref={summaryRef}>
             <h2>Please fix the following:</h2>
             <ul>
               {errorEntries.map(([key, message]) => (
@@ -172,12 +172,12 @@ export default function OutreachForm() {
             </div>
 
             <div className="field">
-              <label htmlFor="email">Email</label>
               <input
                 id="email"
                 name="email"
                 type="email"
                 autoComplete="email"
+                placeholder="Email address"
                 value={values.email}
                 onChange={(event) => updateValue("email", event.target.value)}
                 aria-invalid={errors.email ? "true" : undefined}

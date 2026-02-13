@@ -45,12 +45,14 @@ export default async function BlogPostPage({ params }) {
         </p>
       </header>
 
-      <section className="panel card">
+      <section className="panel card" aria-describedby="post-footnote">
         {Content ? (
           <div className="mdx-content">
             <Content />
           </div>
         ) : null}
+
+        <h4 className="meta">Filed under: Storm Journal</h4>
 
         <div className="inline-actions">
           <Link className="button-link secondary" href="/blog">

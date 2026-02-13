@@ -68,13 +68,15 @@ export default function OrderConfirmationClient() {
           <p>
             <strong>Items:</strong>
           </p>
-          <ul className="order-list">
-            {preview.items.map((item) => (
-              <li key={item.id}>
-                {item.qty} × {item.name} ({formatCurrency.format(item.lineTotal)})
-              </li>
-            ))}
-          </ul>
+          <div style={{ maxHeight: '60px', overflow: 'auto' }}>
+            <ul className="order-list">
+              {preview.items.map((item) => (
+                <li key={item.id}>
+                  {item.qty} × {item.name} ({formatCurrency.format(item.lineTotal)})
+                </li>
+              ))}
+            </ul>
+          </div>
           <p>
             <strong>Total:</strong> {formatCurrency.format(preview.total || 0)}
           </p>
@@ -98,7 +100,7 @@ export default function OrderConfirmationClient() {
           Back to shop
         </Link>
         <Link className="button-link secondary" href="/stats">
-          View storm dashboard
+          View
         </Link>
       </div>
     </article>

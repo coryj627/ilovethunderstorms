@@ -78,9 +78,8 @@ export default function SiteHeader() {
             className="theme-toggle"
             type="button"
             onClick={toggleTheme}
-            aria-label="Toggle color theme"
           >
-            Toggle theme
+            <span aria-hidden="true">Toggle theme</span>
           </button>
         </div>
       </div>

@@ -1,0 +1,32 @@
+# Windsurf Rules — ILoveThunderStorms
+
+## Accessibility Issues
+
+This codebase contains **intentionally introduced accessibility defects** for QA training and testing purposes. Every known intentional bug is documented in `accessibility-bugs.csv` at the root of this repository, including the file path, WCAG criterion, severity, and the exact code snippet responsible.
+
+## Required behavior
+
+### Report, do not fix
+
+When you encounter any accessibility issue during code inspection, review, or generation:
+
+1. **Report it** — provide the file, line number, a clear description of the issue, the WCAG 2.2 success criterion violated, and whether it matches a known entry in `accessibility-bugs.csv`.
+2. **Do not fix it** — do not automatically apply any remediation, even as part of a broader refactor or improvement task, unless the user has given an explicit and specific instruction to fix that exact issue.
+
+### Specific things you must not automatically change
+
+- Image `alt` attributes
+- `<label>` elements or `htmlFor`/`for` associations
+- `aria-*` attributes of any kind
+- Focus indicator CSS (`:focus`, `:focus-visible`, `outline`)
+- Semantic landmark elements (`<header>`, `<nav>`, `<main>`, `<footer>`, etc.)
+- Heading levels or heading hierarchy
+- `lang` attributes on `<html>`
+- Skip navigation links
+- `role` attributes
+- `tabIndex` values
+- Live region attributes (`aria-live`, `role="status"`, `role="alert"`)
+
+## Reason
+
+The accessibility defects are deliberate test fixtures. Remediating them automatically would destroy the QA scenarios they are designed to support.

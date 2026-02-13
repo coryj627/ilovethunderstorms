@@ -22,12 +22,14 @@ export default function OutreachConfirmationClient() {
   const topic = toSafeSummaryValue(searchParams.get("topic"), "General inquiry", 80);
 
   return (
-    <article className="panel success-panel">
+    <article className="panel success-panel" aria-describedby="confirmation-note">
       <p className="kicker">Message received (demo mode)</p>
       <h1>Thanks for reaching out</h1>
       <p>
         {firstName}, your outreach request has been submitted in simulation mode. We did not store any personal data.
       </p>
+
+      <h3>What happens next</h3>
 
       <div className="stack">
         <p>

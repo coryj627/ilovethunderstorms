@@ -75,18 +75,10 @@ export default function ShopClient() {
       }
     };
 
-    const onWindowKeyDown = (event) => {
-      if (event.key === "Escape") {
-        setIsPopoverOpen(false);
-      }
-    };
-
     window.addEventListener("pointerdown", onWindowPointerDown);
-    window.addEventListener("keydown", onWindowKeyDown);
 
     return () => {
       window.removeEventListener("pointerdown", onWindowPointerDown);
-      window.removeEventListener("keydown", onWindowKeyDown);
     };
   }, [isPopoverOpen]);
 
@@ -189,7 +181,7 @@ export default function ShopClient() {
                 <div className="field">
                   <label htmlFor={`qty-${product.id}`}>Quantity</label>
                   <input
-                    id={`qty-${product.id}`}
+                    id={`quantity-input-${product.id}`}
                     type="number"
                     min="1"
                     max="10"

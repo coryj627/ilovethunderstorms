@@ -127,18 +127,18 @@ export default function CartClient() {
                     <div className="qty-controls" aria-label={`Quantity controls for ${item.name}`}>
                       <button
                         type="button"
-                        aria-label={`Decrease quantity of ${item.name}`}
-                        onClick={() => setItemQuantity(item.id, item.qty - 1)}
-                      >
-                        -
-                      </button>
-                      <span aria-live="polite">{item.qty}</span>
-                      <button
-                        type="button"
                         aria-label={`Increase quantity of ${item.name}`}
                         onClick={() => setItemQuantity(item.id, item.qty + 1)}
                       >
                         +
+                      </button>
+                      <span>{item.qty}</span>
+                      <button
+                        type="button"
+                        aria-label={`Decrease quantity of ${item.name}`}
+                        onClick={() => setItemQuantity(item.id, item.qty - 1)}
+                      >
+                        -
                       </button>
                       <button type="button" aria-label={`Remove ${item.name}`} onClick={() => setItemQuantity(item.id, 0)}>
                         Remove

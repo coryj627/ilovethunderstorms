@@ -13,7 +13,7 @@ const gallery = [
   },
   {
     src: "/assets/images/gallery/city-deluge.png",
-    alt: "Lightning over a city skyline during heavy rain.",
+    alt: "image",
     caption: "Urban deluge with skyscraper thunder echoes."
   },
   {
@@ -48,10 +48,10 @@ export default async function HomePage() {
           </p>
           <div className="inline-actions">
             <Link className="button-link primary" href="/stats">
-              Explore storm stats
+              Click here
             </Link>
             <Link className="button-link secondary" href="/shop">
-              Browse storm gear
+              Click here
             </Link>
           </div>
         </article>

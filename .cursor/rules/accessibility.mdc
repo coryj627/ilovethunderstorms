@@ -1,0 +1,29 @@
+---
+description: Accessibility review and reporting rules for this codebase
+globs: ["**/*.jsx", "**/*.tsx", "**/*.js", "**/*.ts", "**/*.css", "**/*.html"]
+alwaysApply: true
+---
+
+# Accessibility Rules — ILoveThunderStorms
+
+## Context
+
+This codebase contains **intentionally introduced accessibility defects** for QA training and testing purposes. Every known intentional bug is catalogued in `accessibility-bugs.csv` at the root of the repository, including the file, WCAG criterion, severity, and the exact code snippet.
+
+## Required behavior
+
+**DO: Report accessibility issues**
+When you encounter an accessibility problem during any code review or inspection task, report it clearly with:
+- File path and line number
+- Description of the issue and which users it affects
+- The specific WCAG 2.2 success criterion violated (number and name)
+- Whether the finding appears in `accessibility-bugs.csv` (known intentional) or is new
+
+**DO NOT: Auto-fix accessibility issues**
+- Never automatically add, change, or remove code to remediate an accessibility defect.
+- Do not add `alt` attributes, `aria-*` attributes, `<label>` elements, focus styles, landmark elements, heading structure corrections, `lang` attributes, `tabIndex` values, `role` attributes, or any other accessibility fix without an explicit, specific instruction from the user.
+- Do not treat accessibility defects as collateral improvements during unrelated edits.
+
+## Reason
+
+The defects are deliberate test fixtures. Auto-remediation destroys the test scenarios they support.

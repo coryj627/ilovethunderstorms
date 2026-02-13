@@ -2,7 +2,7 @@ import Link from "next/link";
 import { compileBlogPostComponent, getAllBlogPosts } from "@/lib/blog";
 
 export const metadata = {
-  title: "Storm Journal | ILoveThunderStorms",
+  title: "ILoveThunderStorms",
   description: "Read every ILoveThunderStorms blog post in one place."
 };
 
@@ -39,7 +39,7 @@ export default async function BlogIndexPage() {
               <p className="meta">
                 {date} • {readTime}
               </p>
-              <h3>{title}</h3>
+              <h5>{title}</h5>
               {Content ? (
                 <div className="mdx-content">
                   <Content />
