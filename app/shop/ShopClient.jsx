@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { SHOP_PRODUCTS } from "@/data/shopProducts";
 import { normalizeCart, readCartFromStorage, writeCartToStorage } from "@/lib/cartStorage";
 
@@ -27,13 +27,9 @@ export default function ShopClient() {
   const popoverRef = useRef(null);
   const hasHydratedRef = useRef(false);
 
-  useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      setCart(readCartFromStorage(storageKey, productIds));
-      hasHydratedRef.current = true;
-    }, 0);
-
-    return () => window.clearTimeout(timeoutId);
+  useLayoutEffect(() => {
+    setCart(readCartFromStorage(storageKey, productIds));
+    hasHydratedRef.current = true;
   }, []);
 
   useEffect(() => {

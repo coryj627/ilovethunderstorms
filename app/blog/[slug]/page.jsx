@@ -36,26 +36,31 @@ export default async function BlogPostPage({ params }) {
   const Content = await compileBlogPostComponent(post.slug);
 
   return (
-    <article className="panel card">
-      <p className="kicker">Storm Journal</p>
-      <h1>{post.title}</h1>
-      <p className="meta">
-        {post.date} • {post.readTime}
-      </p>
-      {Content ? (
-        <div className="mdx-content">
-          <Content />
-        </div>
-      ) : null}
+    <>
+      <header className="page-intro">
+        <p className="kicker">Storm Journal</p>
+        <h1>{post.title}</h1>
+        <p className="meta">
+          {post.date} • {post.readTime}
+        </p>
+      </header>
 
-      <div className="inline-actions">
-        <Link className="button-link secondary" href="/">
-          Back home
-        </Link>
-        <Link className="button-link primary" href="/stats">
-          Explore stats
-        </Link>
-      </div>
-    </article>
+      <section className="panel card">
+        {Content ? (
+          <div className="mdx-content">
+            <Content />
+          </div>
+        ) : null}
+
+        <div className="inline-actions">
+          <Link className="button-link secondary" href="/blog">
+            Back to all posts
+          </Link>
+          <Link className="button-link primary" href="/stats">
+            Explore stats
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }

@@ -314,13 +314,13 @@ export default function StatsDashboard() {
       <section className="panel card filters-panel" aria-labelledby="filters-title">
         <div className="filters-header">
           <h2 id="filters-title">Filters and controls</h2>
-          <a className="filters-toggle" href="#" onClick={(e) => { e.preventDefault(); setFiltersOpen((o) => !o); }} aria-expanded={filtersOpen}>
+          <button type="button" className="filters-toggle" onClick={() => setFiltersOpen((o) => !o)} aria-expanded={filtersOpen}>
             {filtersOpen ? "▼" : "▶"}
-          </a>
+          </button>
         </div>
         {filtersOpen && (
           <>
-            <form className="filters" aria-describedby="filter-help">
+            <form className="filters" aria-describedby="filter-help" onSubmit={(e) => e.preventDefault()}>
               <div className="field">
                 <label htmlFor="coverageYear">Coverage year</label>
                 <select
@@ -498,7 +498,7 @@ export default function StatsDashboard() {
                     y={y}
                     width={barWidth}
                     height={barHeight}
-                    fill={monthIndex % 2 === 0 ? "#3f76ff" : "#66a3ff"}
+                    style={{ fill: monthIndex % 2 === 0 ? "var(--chart-bar-1)" : "var(--chart-bar-2)" }}
                     rx="6"
                   >
                     <title>{`${monthNames[monthIndex]}: ${formatNum.format(value)} strikes`}</title>
@@ -592,9 +592,11 @@ export default function StatsDashboard() {
                   cx={x}
                   cy={y}
                   r={radius}
-                  fill={storm.sourceType === "NOAA" ? "#375eea" : "#4db4c8"}
+                  style={{
+                    fill: storm.sourceType === "NOAA" ? "var(--chart-noaa)" : "var(--chart-simulated)",
+                    stroke: "var(--surface)"
+                  }}
                   fillOpacity="0.82"
-                  stroke="#ffffff"
                   strokeWidth="1.2"
                 >
                   <title>{`${storm.name}: ${storm.peakRainfallIn ?? 0} in rain, ${formatNum.format(
