@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "ga:test-traffic": "node scripts/ga-traffic-test.mjs",
+    "ga:simulate-traffic": "node scripts/ga-simulate-traffic.mjs --events 1000",
+    "ga:simulate-users": "node scripts/ga-simulate-traffic.mjs --users 1000 --min-pages 3 --max-pages 6 --bounce-rate 0.22"
   },
   "dependencies": {
     "@mdx-js/mdx": "^3.1.1",
