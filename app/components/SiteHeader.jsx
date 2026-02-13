@@ -37,14 +37,15 @@ export default function SiteHeader() {
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    localStorage.setItem(themeStorageKey, theme);
+    try {
+      localStorage.setItem(themeStorageKey, theme);
+    } catch {
+      // Ignore storage failures in privacy modes.
+    }
   }, [theme]);
 
   const toggleTheme = () => {
-    const nextTheme = theme === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", nextTheme);
-    localStorage.setItem(themeStorageKey, nextTheme);
-    setTheme(nextTheme);
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
   return (

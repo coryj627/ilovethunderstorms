@@ -3,10 +3,23 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 
+const toSafeSummaryValue = (value, fallback, maxLength = 60) => {
+  if (typeof value !== "string") {
+    return fallback;
+  }
+
+  const trimmed = value.trim();
+  if (!trimmed) {
+    return fallback;
+  }
+
+  return trimmed.slice(0, maxLength);
+};
+
 export default function OutreachConfirmationClient() {
   const searchParams = useSearchParams();
-  const firstName = (searchParams.get("firstName") || "Friend").trim() || "Friend";
-  const topic = (searchParams.get("topic") || "General inquiry").trim() || "General inquiry";
+  const firstName = toSafeSummaryValue(searchParams.get("firstName"), "Friend");
+  const topic = toSafeSummaryValue(searchParams.get("topic"), "General inquiry", 80);
 
   return (
     <article className="panel success-panel">

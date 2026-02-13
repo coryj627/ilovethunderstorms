@@ -55,8 +55,6 @@ export default async function HomePage() {
             </Link>
           </div>
         </article>
-
-
       </section>
 
       <section className="section" aria-labelledby="why-join">
@@ -109,7 +107,9 @@ export default async function HomePage() {
 
       <section className="section">
         <Callout label="Testing note">
-          Built to assess test coverage: This is a demo site for development purposes only. Any relation or resemblence to existing people, places, products, services, or any existing copyrighted material is not intentional. Please be advised some interactions may behave as expected.
+          Built to assess test coverage: this is a demo site for development purposes only. Any relation or
+          resemblance to existing people, places, products, services, or copyrighted material is not intentional.
+          Please be advised that some interactions may behave as expected.
         </Callout>
       </section>
     </>

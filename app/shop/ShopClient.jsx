@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SHOP_PRODUCTS } from "@/data/shopProducts";
+import { normalizeCart, readCartFromStorage, writeCartToStorage } from "@/lib/cartStorage";
 
 const storageKey = "ilts-cart";
 const formatCurrency = new Intl.NumberFormat("en-US", {
@@ -16,6 +17,7 @@ const initialQuantities = SHOP_PRODUCTS.reduce((acc, product) => {
   return acc;
 }, {});
 
+const productIds = new Set(SHOP_PRODUCTS.map((product) => product.id));
 const productsById = Object.fromEntries(SHOP_PRODUCTS.map((product) => [product.id, product]));
 
 export default function ShopClient() {
@@ -26,17 +28,12 @@ export default function ShopClient() {
   const hasHydratedRef = useRef(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      const parsed = raw ? JSON.parse(raw) : {};
-      if (parsed && typeof parsed === "object") {
-        setCart(parsed);
-      }
-    } catch {
-      setCart({});
-    } finally {
+    const timeoutId = window.setTimeout(() => {
+      setCart(readCartFromStorage(storageKey, productIds));
       hasHydratedRef.current = true;
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -44,7 +41,7 @@ export default function ShopClient() {
       return;
     }
 
-    localStorage.setItem(storageKey, JSON.stringify(cart));
+    writeCartToStorage(storageKey, normalizeCart(cart, productIds));
   }, [cart]);
 
   const cartItems = useMemo(() => {

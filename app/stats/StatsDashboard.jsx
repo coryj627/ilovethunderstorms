@@ -88,6 +88,7 @@ export default function StatsDashboard() {
   const [dataMeta, setDataMeta] = useState(defaultMeta);
   const [loadingLiveData, setLoadingLiveData] = useState(true);
   const [filtersOpen, setFiltersOpen] = useState(false);
+  // Tracks the latest fetch request so stale responses cannot overwrite fresh state.
   const requestVersionRef = useRef(0);
 
   const selectedYear = useMemo(() => {
@@ -319,108 +320,109 @@ export default function StatsDashboard() {
         </div>
         {filtersOpen && (
           <>
-        <form className="filters" aria-describedby="filter-help" onChange={onFilterChange}>
-          <div className="field">
-            <label htmlFor="coverageYear">Coverage year</label>
-            <select
-              id="coverageYear"
-              name="coverageYear"
-              value={selectedYear}
-              onChange={(event) => setYearInUrl(Number(event.target.value))}
-              aria-describedby="coverageYearHint"
-            >
-              {availableYears.map((year) => (
-                <option key={year} value={year}>
-                  {year}
-                </option>
-              ))}
-            </select>
-          </div>
+            <form className="filters" aria-describedby="filter-help">
+              <div className="field">
+                <label htmlFor="coverageYear">Coverage year</label>
+                <select
+                  id="coverageYear"
+                  name="coverageYear"
+                  value={selectedYear}
+                  onChange={(event) => setYearInUrl(Number(event.target.value))}
+                  aria-describedby="coverageYearHint"
+                >
+                  {availableYears.map((year) => (
+                    <option key={year} value={year}>
+                      {year}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="field field-search">
-            <label htmlFor="searchQuery">Search by storm name or state</label>
-            <input
-              id="searchQuery"
-              name="searchQuery"
-              type="search"
-              value={filters.searchQuery}
-              onChange={onFilterChange}
-              placeholder="e.g., TX, Cluster"
-            />
-          </div>
+              <div className="field field-search">
+                <label htmlFor="searchQuery">Search by storm name or state</label>
+                <input
+                  id="searchQuery"
+                  name="searchQuery"
+                  type="search"
+                  value={filters.searchQuery}
+                  onChange={onFilterChange}
+                  placeholder="e.g., TX, Cluster"
+                />
+              </div>
 
-          <div className="field">
-            <label htmlFor="region">Region</label>
-            <select id="region" name="region" value={filters.region} onChange={onFilterChange}>
-              <option value="all">All regions</option>
-              {regions.map((region) => (
-                <option key={region} value={region}>
-                  {region}
-                </option>
-              ))}
-            </select>
-          </div>
+              <div className="field">
+                <label htmlFor="region">Region</label>
+                <select id="region" name="region" value={filters.region} onChange={onFilterChange}>
+                  <option value="all">All regions</option>
+                  {regions.map((region) => (
+                    <option key={region} value={region}>
+                      {region}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="field">
-            <label htmlFor="month">Month</label>
-            <select id="month" name="month" value={filters.month} onChange={onFilterChange}>
-              <option value="all">All months</option>
-              {months.map((month) => (
-                <option key={month} value={month}>
-                  {monthNames[month]}
-                </option>
-              ))}
-            </select>
-          </div>
+              <div className="field">
+                <label htmlFor="month">Month</label>
+                <select id="month" name="month" value={filters.month} onChange={onFilterChange}>
+                  <option value="all">All months</option>
+                  {months.map((month) => (
+                    <option key={month} value={month}>
+                      {monthNames[month]}
+                    </option>
+                  ))}
+                </select>
+              </div>
 
-          <div className="field">
-            <label htmlFor="sourceType">Data source</label>
-            <select id="sourceType" name="sourceType" value={filters.sourceType} onChange={onFilterChange}>
-              <option value="all">All sources</option>
-              <option value="NOAA">NOAA / NWS live</option>
-              <option value="Simulated">Simulated fallback</option>
-            </select>
-          </div>
+              <div className="field">
+                <label htmlFor="sourceType">Data source</label>
+                <select id="sourceType" name="sourceType" value={filters.sourceType} onChange={onFilterChange}>
+                  <option value="all">All sources</option>
+                  <option value="NOAA">NOAA / NWS live</option>
+                  <option value="Simulated">Simulated fallback</option>
+                </select>
+              </div>
 
-          <div className="field field-wide">
-            <label htmlFor="rainMin">Minimum peak rainfall (inches): {filters.rainMin}</label>
-            <input
-              id="rainMin"
-              name="rainMin"
-              type="range"
-              min="0"
-              max="12"
-              step="0.5"
-              value={filters.rainMin}
-              onChange={onFilterChange}
-            />
-          </div>
+              <div className="field field-wide">
+                <label htmlFor="rainMin">Minimum peak rainfall (inches): {filters.rainMin}</label>
+                <input
+                  id="rainMin"
+                  name="rainMin"
+                  type="range"
+                  min="0"
+                  max="12"
+                  step="0.5"
+                  value={filters.rainMin}
+                  onChange={onFilterChange}
+                />
+              </div>
 
-          <div className="field">
-            <label htmlFor="lightningMin">
-              Minimum lightning strikes: {formatNum.format(Number(filters.lightningMin))}
-            </label>
-            <input
-              id="lightningMin"
-              name="lightningMin"
-              type="range"
-              min="0"
-              max="55000"
-              step="500"
-              value={filters.lightningMin}
-              onChange={onFilterChange}
-            />
-          </div>
+              <div className="field">
+                <label htmlFor="lightningMin">
+                  Minimum lightning strikes: {formatNum.format(Number(filters.lightningMin))}
+                </label>
+                <input
+                  id="lightningMin"
+                  name="lightningMin"
+                  type="range"
+                  min="0"
+                  max="55000"
+                  step="500"
+                  value={filters.lightningMin}
+                  onChange={onFilterChange}
+                />
+              </div>
 
-          <div className="field">
-            <button type="button" className="secondary" onClick={resetFilters}>
-              Reset filters
-            </button>
-          </div>
-        </form>
-        <p id="filter-help" className="hint">
-          All dashboard values, charts, and the storms table below update immediately based on your selected filters.
-        </p>
+              <div className="field">
+                <button type="button" className="secondary" onClick={resetFilters}>
+                  Reset filters
+                </button>
+              </div>
+            </form>
+            <p id="filter-help" className="hint">
+              All dashboard values, charts, and the storms table below update immediately based on your selected
+              filters.
+            </p>
           </>
         )}
       </section>

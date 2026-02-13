@@ -4,6 +4,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SHOP_PRODUCTS } from "@/data/shopProducts";
+import {
+  createDemoOrderId,
+  normalizeCart,
+  readCartFromStorage,
+  writeCartToStorage
+} from "@/lib/cartStorage";
 
 const storageKey = "ilts-cart";
 const formatCurrency = new Intl.NumberFormat("en-US", {
@@ -11,6 +17,7 @@ const formatCurrency = new Intl.NumberFormat("en-US", {
   currency: "USD"
 });
 
+const productIds = new Set(SHOP_PRODUCTS.map((product) => product.id));
 const productsById = Object.fromEntries(SHOP_PRODUCTS.map((product) => [product.id, product]));
 
 export default function CartClient() {
@@ -19,17 +26,12 @@ export default function CartClient() {
   const hasHydratedRef = useRef(false);
 
   useEffect(() => {
-    try {
-      const raw = localStorage.getItem(storageKey);
-      const parsed = raw ? JSON.parse(raw) : {};
-      if (parsed && typeof parsed === "object") {
-        setCart(parsed);
-      }
-    } catch {
-      setCart({});
-    } finally {
+    const timeoutId = window.setTimeout(() => {
+      setCart(readCartFromStorage(storageKey, productIds));
       hasHydratedRef.current = true;
-    }
+    }, 0);
+
+    return () => window.clearTimeout(timeoutId);
   }, []);
 
   useEffect(() => {
@@ -37,7 +39,7 @@ export default function CartClient() {
       return;
     }
 
-    localStorage.setItem(storageKey, JSON.stringify(cart));
+    writeCartToStorage(storageKey, normalizeCart(cart, productIds));
   }, [cart]);
 
   const cartItems = useMemo(() => {
@@ -65,13 +67,14 @@ export default function CartClient() {
   );
 
   const setItemQuantity = (productId, nextQty) => {
+    const normalizedQty = Number.isFinite(nextQty) ? Math.floor(nextQty) : 0;
     setCart((prev) => {
       const nextCart = { ...prev };
 
-      if (nextQty <= 0) {
+      if (normalizedQty <= 0) {
         delete nextCart[productId];
       } else {
-        nextCart[productId] = Math.min(25, nextQty);
+        nextCart[productId] = Math.min(25, normalizedQty);
       }
 
       return nextCart;
@@ -88,13 +91,17 @@ export default function CartClient() {
     }
 
     const preview = {
-      orderId: `ILTS-${Math.floor(100000 + Math.random() * 900000)}`,
+      orderId: createDemoOrderId("ILTS"),
       createdAt: new Date().toISOString(),
       items: cartItems,
       total: subtotal
     };
 
-    sessionStorage.setItem("ilts-order-preview", JSON.stringify(preview));
+    try {
+      sessionStorage.setItem("ilts-order-preview", JSON.stringify(preview));
+    } catch {
+      // Continue to confirmation page even if storage is unavailable.
+    }
     setCart({});
     router.push("/order-confirmation");
   };

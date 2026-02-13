@@ -8,27 +8,42 @@ const formatCurrency = new Intl.NumberFormat("en-US", {
   currency: "USD"
 });
 
+const normalizePreview = (rawPreview) => {
+  if (!rawPreview || typeof rawPreview !== "object" || !Array.isArray(rawPreview.items)) {
+    return null;
+  }
+
+  const items = rawPreview.items
+    .filter((item) => item && typeof item === "object")
+    .map((item) => ({
+      id: String(item.id || ""),
+      name: String(item.name || "Unknown item"),
+      qty: Math.max(1, Number(item.qty) || 1),
+      lineTotal: Math.max(0, Number(item.lineTotal) || 0)
+    }));
+
+  return {
+    orderId: typeof rawPreview.orderId === "string" && rawPreview.orderId.trim() ? rawPreview.orderId : "ILTS-DEMO",
+    total: Math.max(0, Number(rawPreview.total) || 0),
+    items
+  };
+};
+
 export default function OrderConfirmationClient() {
   const [preview, setPreview] = useState(null);
   const [resolved, setResolved] = useState(false);
 
   useEffect(() => {
-    const timeoutId = window.setTimeout(() => {
-      try {
-        const raw = sessionStorage.getItem("ilts-order-preview");
-        const parsed = raw ? JSON.parse(raw) : null;
-        setPreview(parsed && Array.isArray(parsed.items) ? parsed : null);
-      } catch {
-        setPreview(null);
-      }
-
+    try {
+      const raw = sessionStorage.getItem("ilts-order-preview");
+      const parsed = raw ? JSON.parse(raw) : null;
+      setPreview(normalizePreview(parsed));
       sessionStorage.removeItem("ilts-order-preview");
+    } catch {
+      setPreview(null);
+    } finally {
       setResolved(true);
-    }, 0);
-
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
+    }
   }, []);
 
   return (
