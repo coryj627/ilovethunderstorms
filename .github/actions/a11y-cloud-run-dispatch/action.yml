@@ -1,0 +1,146 @@
+name: Dispatch Accessibility Scan to Cloud Run
+description: Sends an OIDC-authenticated PR scan request to a Cloud Run endpoint.
+
+inputs:
+  endpoint:
+    description: Cloud Run HTTPS endpoint for scan requests.
+    required: true
+  audience:
+    description: OIDC audience for token minting. Defaults to endpoint when omitted.
+    required: false
+    default: ""
+  pr_number:
+    description: Pull request number to scan.
+    required: true
+  timeout_seconds:
+    description: HTTP timeout for the dispatch call.
+    required: false
+    default: "120"
+
+outputs:
+  scan_id:
+    description: Cloud service scan/job identifier, if returned.
+    value: ${{ steps.dispatch.outputs.scan_id }}
+  status_url:
+    description: Status endpoint URL, if returned.
+    value: ${{ steps.dispatch.outputs.status_url }}
+  comment_url:
+    description: GitHub comment URL, if returned.
+    value: ${{ steps.dispatch.outputs.comment_url }}
+
+runs:
+  using: composite
+  steps:
+    - name: Validate required tools
+      shell: bash
+      run: |
+        set -euo pipefail
+        command -v curl >/dev/null 2>&1 || { echo "curl is required"; exit 1; }
+        command -v jq >/dev/null 2>&1 || { echo "jq is required"; exit 1; }
+
+    - name: Mint GitHub OIDC token
+      id: oidc
+      shell: bash
+      env:
+        INPUT_ENDPOINT: ${{ inputs.endpoint }}
+        INPUT_AUDIENCE: ${{ inputs.audience }}
+      run: |
+        set -euo pipefail
+
+        if [ -z "${INPUT_ENDPOINT}" ]; then
+          echo "Input 'endpoint' is required and cannot be empty."
+          exit 1
+        fi
+
+        if [ -z "${ACTIONS_ID_TOKEN_REQUEST_URL:-}" ] || [ -z "${ACTIONS_ID_TOKEN_REQUEST_TOKEN:-}" ]; then
+          echo "GitHub OIDC env vars are not available. Ensure job permission id-token: write is set."
+          exit 1
+        fi
+
+        audience="${INPUT_AUDIENCE}"
+        if [ -z "${audience}" ]; then
+          audience="${INPUT_ENDPOINT}"
+        fi
+
+        oidc_response="$(curl -sS --fail-with-body \
+          -H "Authorization: bearer ${ACTIONS_ID_TOKEN_REQUEST_TOKEN}" \
+          "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=${audience}")"
+        token="$(echo "${oidc_response}" | jq -r '.value')"
+
+        if [ -z "${token}" ] || [ "${token}" = "null" ]; then
+          echo "Failed to mint GitHub OIDC token."
+          echo "${oidc_response}" | jq .
+          exit 1
+        fi
+
+        echo "::add-mask::${token}"
+        echo "token=${token}" >> "$GITHUB_OUTPUT"
+
+    - name: Dispatch request
+      id: dispatch
+      shell: bash
+      env:
+        INPUT_ENDPOINT: ${{ inputs.endpoint }}
+        INPUT_PR_NUMBER: ${{ inputs.pr_number }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout_seconds }}
+        OIDC_TOKEN: ${{ steps.oidc.outputs.token }}
+        GITHUB_REPOSITORY: ${{ github.repository }}
+        GITHUB_RUN_ID: ${{ github.run_id }}
+        GITHUB_RUN_ATTEMPT: ${{ github.run_attempt }}
+        GITHUB_SHA: ${{ github.sha }}
+        GITHUB_REF: ${{ github.ref }}
+        GITHUB_EVENT_NAME: ${{ github.event_name }}
+        GITHUB_WORKFLOW: ${{ github.workflow }}
+        GITHUB_ACTOR: ${{ github.actor }}
+      run: |
+        set -euo pipefail
+
+        payload="$(jq -n \
+          --arg repository "${GITHUB_REPOSITORY}" \
+          --arg pr_number "${INPUT_PR_NUMBER}" \
+          --arg sha "${GITHUB_SHA}" \
+          --arg ref "${GITHUB_REF}" \
+          --arg event_name "${GITHUB_EVENT_NAME}" \
+          --arg workflow "${GITHUB_WORKFLOW}" \
+          --arg actor "${GITHUB_ACTOR}" \
+          --arg run_id "${GITHUB_RUN_ID}" \
+          --arg run_attempt "${GITHUB_RUN_ATTEMPT}" \
+          '{
+            repository: $repository,
+            pr_number: ($pr_number | tonumber),
+            sha: $sha,
+            ref: $ref,
+            event_name: $event_name,
+            workflow: $workflow,
+            actor: $actor,
+            run_id: $run_id,
+            run_attempt: $run_attempt
+          }'
+        )"
+
+        endpoint="${INPUT_ENDPOINT}"
+        http_code="$(
+          curl -sS --show-error \
+            --connect-timeout 20 \
+            --max-time "${INPUT_TIMEOUT_SECONDS}" \
+            -o cloud-run-response.json \
+            -w "%{http_code}" \
+            -X POST "${endpoint}" \
+            -H "Authorization: Bearer ${OIDC_TOKEN}" \
+            -H "Content-Type: application/json" \
+            -d "${payload}"
+        )"
+
+        if [ "${http_code}" -lt 200 ] || [ "${http_code}" -ge 300 ]; then
+          echo "Cloud Run dispatch failed with HTTP ${http_code}"
+          cat cloud-run-response.json || true
+          exit 1
+        fi
+
+        scan_id="$(jq -r '.scan_id // .job_id // ""' cloud-run-response.json)"
+        status_url="$(jq -r '.status_url // ""' cloud-run-response.json)"
+        comment_url="$(jq -r '.comment_url // ""' cloud-run-response.json)"
+
+        echo "scan_id=${scan_id}" >> "$GITHUB_OUTPUT"
+        echo "status_url=${status_url}" >> "$GITHUB_OUTPUT"
+        echo "comment_url=${comment_url}" >> "$GITHUB_OUTPUT"

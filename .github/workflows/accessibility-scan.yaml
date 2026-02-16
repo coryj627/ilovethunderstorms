@@ -1,0 +1,56 @@
+name: PR Accessibility Check
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  workflow_dispatch:
+    inputs:
+      pr:
+        description: PR Number
+        required: true
+
+jobs:
+  accessibility-check:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: read
+      id-token: write
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Resolve PR number
+        id: pr
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            echo "number=${{ github.event.pull_request.number }}" >> "$GITHUB_OUTPUT"
+          else
+            echo "number=${{ github.event.inputs.pr }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dispatch scan to GCP Cloud Run (black-box)
+        id: dispatch
+        uses: ./.github/actions/a11y-cloud-run-dispatch
+        with:
+          endpoint: ${{ vars.A11Y_SCANNER_ENDPOINT }}
+          audience: ${{ vars.A11Y_SCANNER_AUDIENCE }}
+          pr_number: ${{ steps.pr.outputs.number }}
+
+      - name: Log dispatch result
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Scan request accepted."
+          if [ -n "${{ steps.dispatch.outputs.scan_id }}" ]; then
+            echo "scan_id=${{ steps.dispatch.outputs.scan_id }}"
+          fi
+          if [ -n "${{ steps.dispatch.outputs.status_url }}" ]; then
+            echo "status_url=${{ steps.dispatch.outputs.status_url }}"
+          fi
+          if [ -n "${{ steps.dispatch.outputs.comment_url }}" ]; then
+            echo "comment_url=${{ steps.dispatch.outputs.comment_url }}"
+          fi
