@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/a11y-cloud-run/schemas/scan-request.schema.json",
+  "title": "A11y Scan Dispatch Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository",
+    "pr_number",
+    "sha",
+    "ref",
+    "event_name",
+    "workflow",
+    "actor",
+    "run_id",
+    "run_attempt"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "minLength": 3,
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+      "description": "GitHub owner/repo slug."
+    },
+    "pr_number": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Pull request number."
+    },
+    "sha": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 64,
+      "pattern": "^[0-9a-fA-F]+$",
+      "description": "Git commit SHA."
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Git reference from workflow context."
+    },
+    "event_name": {
+      "type": "string",
+      "enum": ["pull_request", "workflow_dispatch"],
+      "description": "GitHub event that triggered the workflow."
+    },
+    "workflow": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Workflow display name."
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1,
+      "description": "GitHub username that triggered the workflow."
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "GitHub Actions run identifier."
+    },
+    "run_attempt": {
+      "type": "string",
+      "pattern": "^[0-9]+$",
+      "description": "Attempt number within a workflow run."
+    }
+  }
+}

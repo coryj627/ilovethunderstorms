@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/a11y-cloud-run/schemas/scan-response.schema.json",
+  "title": "A11y Scan Dispatch Response",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "completed", "failed"],
+      "description": "Current state of the dispatched scan."
+    },
+    "scan_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Service-generated identifier for the scan."
+    },
+    "job_id": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Optional alternate identifier accepted by the action."
+    },
+    "status_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional URL for polling status."
+    },
+    "comment_url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Optional URL to the PR comment created/updated."
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional human-readable status details."
+    }
+  }
+}

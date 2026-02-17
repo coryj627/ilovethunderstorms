@@ -1,5 +1,5 @@
 name: Dispatch Accessibility Scan to Cloud Run
-description: Sends an OIDC-authenticated PR scan request to a Cloud Run endpoint.
+description: "Sends an OIDC-authenticated PR scan request to a Cloud Run endpoint. Contract: .github/actions/a11y-cloud-run-dispatch/README.md"
 
 inputs:
   endpoint:
@@ -18,6 +18,9 @@ inputs:
     default: "120"
 
 outputs:
+  status:
+    description: Current scan status returned by the Cloud Run service.
+    value: ${{ steps.dispatch.outputs.status }}
   scan_id:
     description: Cloud service scan/job identifier, if returned.
     value: ${{ steps.dispatch.outputs.scan_id }}
@@ -137,10 +140,27 @@ runs:
           exit 1
         fi
 
+        status="$(jq -r '.status // ""' cloud-run-response.json)"
+        if [ -z "${status}" ]; then
+          echo "Cloud Run response missing required field: status"
+          cat cloud-run-response.json || true
+          exit 1
+        fi
+
+        case "${status}" in
+          queued|running|completed|failed) ;;
+          *)
+            echo "Cloud Run response has invalid status value: ${status}"
+            cat cloud-run-response.json || true
+            exit 1
+            ;;
+        esac
+
         scan_id="$(jq -r '.scan_id // .job_id // ""' cloud-run-response.json)"
         status_url="$(jq -r '.status_url // ""' cloud-run-response.json)"
         comment_url="$(jq -r '.comment_url // ""' cloud-run-response.json)"
 
+        echo "status=${status}" >> "$GITHUB_OUTPUT"
         echo "scan_id=${scan_id}" >> "$GITHUB_OUTPUT"
         echo "status_url=${status_url}" >> "$GITHUB_OUTPUT"
         echo "comment_url=${comment_url}" >> "$GITHUB_OUTPUT"

@@ -45,6 +45,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "Scan request accepted."
+          echo "status=${{ steps.dispatch.outputs.status }}"
           if [ -n "${{ steps.dispatch.outputs.scan_id }}" ]; then
             echo "scan_id=${{ steps.dispatch.outputs.scan_id }}"
           fi
