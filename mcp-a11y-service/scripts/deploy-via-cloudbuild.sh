@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+cd "$ROOT_DIR"
+
+: "${PROJECT_ID:?Set PROJECT_ID}"
+: "${EXPECTED_OIDC_AUDIENCE:?Set EXPECTED_OIDC_AUDIENCE}"
+: "${GITHUB_TOKEN_SECRET:?Set GITHUB_TOKEN_SECRET (Secret Manager secret name)}"
+: "${AXE_LINTER_API_KEY_SECRET:?Set AXE_LINTER_API_KEY_SECRET (Secret Manager secret name)}"
+
+SERVICE_NAME="${SERVICE_NAME:-a11y-mcp-service}"
+REGION="${REGION:-us-east5}"
+AR_REPOSITORY="${AR_REPOSITORY:-a11y-services}"
+VERTEX_LOCATION="${VERTEX_LOCATION:-us-east5}"
+VERTEX_MODEL="${VERTEX_MODEL:-gemini-3-pro-preview}"
+WORKFLOW_PATH_ALLOWLIST="${WORKFLOW_PATH_ALLOWLIST:-.github/workflows/accessibility-scan.yaml}"
+MAX_FILES="${MAX_FILES:-60}"
+MAX_PATCH_CHARS="${MAX_PATCH_CHARS:-6000}"
+
+SUBSTITUTIONS="_SERVICE_NAME=${SERVICE_NAME},_REGION=${REGION},_AR_REPOSITORY=${AR_REPOSITORY},_VERTEX_LOCATION=${VERTEX_LOCATION},_VERTEX_MODEL=${VERTEX_MODEL},_EXPECTED_OIDC_AUDIENCE=${EXPECTED_OIDC_AUDIENCE},_WORKFLOW_PATH_ALLOWLIST=${WORKFLOW_PATH_ALLOWLIST},_MAX_FILES=${MAX_FILES},_MAX_PATCH_CHARS=${MAX_PATCH_CHARS},_GITHUB_TOKEN_SECRET=${GITHUB_TOKEN_SECRET},_AXE_LINTER_API_KEY_SECRET=${AXE_LINTER_API_KEY_SECRET}"
+
+printf 'Submitting Cloud Build with service=%s region=%s project=%s\n' "$SERVICE_NAME" "$REGION" "$PROJECT_ID"
+gcloud builds submit \
+  --project "$PROJECT_ID" \
+  --config cloudbuild.yaml \
+  --substitutions "$SUBSTITUTIONS" \
+  .
+
+printf 'Cloud Build deploy completed.\n'

@@ -7,6 +7,8 @@
   "required": [
     "repository",
     "pr_number",
+    "llm_provider",
+    "llm_model",
     "sha",
     "ref",
     "event_name",
@@ -26,6 +28,16 @@
       "type": "integer",
       "minimum": 1,
       "description": "Pull request number."
+    },
+    "llm_provider": {
+      "type": "string",
+      "enum": ["vertex-gemini"],
+      "description": "Provider selector. Current contract supports Vertex Gemini only."
+    },
+    "llm_model": {
+      "type": "string",
+      "enum": ["gemini-3-pro-preview"],
+      "description": "Vertex Gemini 3 Pro model ID enforced by this contract."
     },
     "sha": {
       "type": "string",

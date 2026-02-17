@@ -34,11 +34,13 @@ jobs:
 
       - name: Dispatch scan to GCP Cloud Run (black-box)
         id: dispatch
-        uses: ./.github/actions/a11y-cloud-run-dispatch
+        uses: ./.github/actions/a11y-mcp-dispatch
         with:
           endpoint: ${{ vars.A11Y_SCANNER_ENDPOINT }}
           audience: ${{ vars.A11Y_SCANNER_AUDIENCE }}
           pr_number: ${{ steps.pr.outputs.number }}
+          llm_provider: vertex-gemini
+          llm_model: gemini-3-pro-preview
 
       - name: Log dispatch result
         shell: bash

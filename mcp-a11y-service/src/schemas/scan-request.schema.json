@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mcp-a11y-service/scan-request.schema.json",
+  "title": "MCP A11y Scan Request",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "repository",
+    "pr_number",
+    "llm_provider",
+    "llm_model",
+    "sha",
+    "ref",
+    "event_name",
+    "workflow",
+    "actor",
+    "run_id",
+    "run_attempt"
+  ],
+  "properties": {
+    "repository": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$"
+    },
+    "pr_number": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "llm_provider": {
+      "type": "string",
+      "enum": ["vertex-gemini"]
+    },
+    "llm_model": {
+      "type": "string",
+      "enum": ["gemini-3-pro-preview"]
+    },
+    "sha": {
+      "type": "string",
+      "minLength": 7,
+      "maxLength": 64,
+      "pattern": "^[0-9a-fA-F]+$"
+    },
+    "ref": {
+      "type": "string",
+      "minLength": 1
+    },
+    "event_name": {
+      "type": "string",
+      "enum": ["pull_request", "workflow_dispatch"]
+    },
+    "workflow": {
+      "type": "string",
+      "minLength": 1
+    },
+    "actor": {
+      "type": "string",
+      "minLength": 1
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    },
+    "run_attempt": {
+      "type": "string",
+      "pattern": "^[0-9]+$"
+    }
+  }
+}

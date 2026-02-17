@@ -1,0 +1,22 @@
+{
+  "name": "a11y-mcp-service",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cloud Run MCP service for deterministic axe-linter + Vertex Gemini accessibility PR scans",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "build": "echo 'No build step required'"
+  },
+  "dependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.1",
+    "jose": "^5.9.6"
+  }
+}

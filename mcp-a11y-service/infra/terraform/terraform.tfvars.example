@@ -1,0 +1,24 @@
+project_id   = "my-gcp-project"
+region       = "us-east5"
+service_name = "a11y-mcp-service"
+
+container_image = "us-east5-docker.pkg.dev/my-gcp-project/a11y-services/a11y-mcp-service:REPLACE_ME"
+
+# Must match the audience used by the GitHub action call.
+expected_oidc_audience = "https://a11y-mcp-service-abc123-ue.a.run.app/mcp/scan-pr"
+
+workflow_path_allowlist = ".github/workflows/accessibility-scan.yaml"
+allowed_repositories    = ["my-org/my-repo"]
+
+vertex_location = "us-east5"
+vertex_model    = "gemini-3-pro-preview"
+
+max_files       = 60
+max_patch_chars = 6000
+
+github_token_secret_name         = "github-token"
+axe_linter_api_key_secret_name   = "axe-linter-api-key"
+
+# Optional
+service_account_email  = ""
+allow_unauthenticated  = true

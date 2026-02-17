@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/mcp-a11y-service/scan-response.schema.json",
+  "title": "MCP A11y Scan Response",
+  "type": "object",
+  "additionalProperties": true,
+  "required": ["status"],
+  "properties": {
+    "status": {
+      "type": "string",
+      "enum": ["queued", "running", "completed", "failed"]
+    },
+    "scan_id": {
+      "type": "string"
+    },
+    "status_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "comment_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "llm_provider": {
+      "type": "string"
+    },
+    "llm_model": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    }
+  }
+}

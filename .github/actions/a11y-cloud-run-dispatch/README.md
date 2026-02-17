@@ -4,6 +4,8 @@ This action dispatches a PR accessibility scan request to your Cloud Run service
 
 Your Cloud Run handler should treat this as an untrusted external request and enforce JWT validation plus payload validation before doing any work.
 
+Current AI contract: Vertex Gemini 3 Pro only (`llm_provider: "vertex-gemini"`, `llm_model: "gemini-3-pro-preview"`).
+
 ## Endpoint
 
 - Method: `POST`
@@ -21,6 +23,8 @@ Example:
 {
   "repository": "octo-org/octo-repo",
   "pr_number": 123,
+  "llm_provider": "vertex-gemini",
+  "llm_model": "gemini-3-pro-preview",
   "sha": "d34db33f...",
   "ref": "refs/pull/123/merge",
   "event_name": "pull_request",
@@ -41,6 +45,8 @@ Example:
 {
   "scan_id": "scan_20260217_01HZY5",
   "status": "queued",
+  "llm_provider": "vertex-gemini",
+  "llm_model": "gemini-3-pro-preview",
   "status_url": "https://scanner.example.com/status/scan_20260217_01HZY5",
   "comment_url": "https://github.com/octo-org/octo-repo/pull/123#issuecomment-1"
 }
@@ -78,7 +84,7 @@ Reject with `401` (auth failure) or `403` (token valid but not authorized) when 
 1. Validate JWT.
 2. Validate request JSON against `scan-request.schema.json`.
 3. Verify PR exists and is open via GitHub API (server-side credentials).
-4. Start async scan job (axe-linter + Vertex Claude analysis + summary).
+4. Start async scan job (axe-linter + Vertex Gemini analysis + summary).
 5. Upsert a single PR comment with the merged report.
 6. Return a `202 Accepted` response with `scan_id` and `status_url`.
 
@@ -86,3 +92,4 @@ Reject with `401` (auth failure) or `403` (token valid but not authorized) when 
 
 - Keep all provider/API keys in Cloud Run runtime configuration (Secret Manager, service account IAM), not in GitHub repo secrets.
 - The dispatch action intentionally sends only short-lived identity and metadata.
+- Backend should enforce `llm_provider == "vertex-gemini"` and `llm_model == "gemini-3-pro-preview"`.
