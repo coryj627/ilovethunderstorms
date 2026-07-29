@@ -616,7 +616,7 @@ export default function StatsDashboard() {
           <span className="badge">live + fallback dataset</span>
         </div>
 
-        <div className="table-wrap" tabIndex="0">
+        <div className="table-wrap">
           <table>
             <thead>
               <tr>

@@ -10,7 +10,7 @@
   --accent-strong: #0c30b8;
   --button-text: #ffffff;
   --accent-soft: #c8d6ff;
-  --accent-warm: #c47900;
+  --accent-warm: #9b5f00;
   --accent-warm-soft: #fff3cd;
   --danger: #b6254a;
   --success: #0f6a42;
@@ -99,7 +99,8 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 summary:focus-visible {
-  outline: none;
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
 }
 
 img {
@@ -810,6 +811,15 @@ hr {
   margin: 0;
   display: flex;
   gap: 0.9rem;
+}
+
+.site-footer a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 24px;
+  min-width: 24px;
+  padding: 0.25rem 0.4rem;
 }
 
 .error-summary {

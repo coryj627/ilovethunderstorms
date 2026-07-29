@@ -52,7 +52,7 @@ export default async function BlogPostPage({ params }) {
           </div>
         ) : null}
 
-        <h4 className="meta">Filed under: Storm Journal</h4>
+        <p className="meta">Filed under: Storm Journal</p>
 
         <div className="inline-actions">
           <Link className="button-link secondary" href="/blog">

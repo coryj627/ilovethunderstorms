@@ -2,11 +2,15 @@ import Link from "next/link";
 import { compileBlogPostComponent, getAllBlogPosts } from "@/lib/blog";
 
 export const metadata = {
-  title: "ILoveThunderStorms",
+  title: "Storm Journal | ILoveThunderStorms",
   description: "Read every ILoveThunderStorms blog post in one place."
 };
 
 export const dynamic = "force-static";
+
+const archiveMdxComponents = {
+  h2: (props) => <h4 {...props} />
+};
 
 export default async function BlogIndexPage() {
   const posts = await getAllBlogPosts();
@@ -39,17 +43,14 @@ export default async function BlogIndexPage() {
               <p className="meta">
                 {date} • {readTime}
               </p>
-              <h5>{title}</h5>
+              <h3>
+                <Link href={`/blog/${slug}`}>{title}</Link>
+              </h3>
               {Content ? (
                 <div className="mdx-content">
-                  <Content />
+                  <Content components={archiveMdxComponents} />
                 </div>
               ) : null}
-              <div className="inline-actions">
-                <Link className="button-link secondary" href={`/blog/${slug}`}>
-                  Open single post
-                </Link>
-              </div>
             </article>
           ))}
         </div>
