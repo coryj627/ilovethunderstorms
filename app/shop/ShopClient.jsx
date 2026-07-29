@@ -179,7 +179,7 @@ export default function ShopClient() {
                   <p className="price">{formatCurrency.format(product.price)}</p>
                 </div>
                 <div className="field">
-                  <label htmlFor={`qty-${product.id}`}>Quantity</label>
+                  <label htmlFor={`quantity-input-${product.id}`}>Quantity</label>
                   <input
                     id={`quantity-input-${product.id}`}
                     type="number"

@@ -19,9 +19,6 @@ export default function StormJournalSection({ posts }) {
               <Link href={`/blog/${post.slug}`}>{post.title}</Link>
             </h3>
             <p>{post.summary}</p>
-            <Link className="blog-link" href={`/blog/${post.slug}`}>
-              Read post
-            </Link>
           </article>
         ))}
       </div>

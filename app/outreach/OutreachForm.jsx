@@ -172,6 +172,7 @@ export default function OutreachForm() {
             </div>
 
             <div className="field">
+              <label htmlFor="email">Email address</label>
               <input
                 id="email"
                 name="email"

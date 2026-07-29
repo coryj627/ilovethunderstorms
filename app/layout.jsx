@@ -23,7 +23,7 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="english" suppressHydrationWarning className={`${headingFont.variable} ${bodyFont.variable}`}>
+    <html lang="en" suppressHydrationWarning className={`${headingFont.variable} ${bodyFont.variable}`}>
       <head>
         <Script src="https://www.googletagmanager.com/gtag/js?id=G-3PGMXDRT12" strategy="afterInteractive" />
         <Script id="google-analytics" strategy="afterInteractive">
@@ -36,7 +36,7 @@ export default function RootLayout({ children }) {
         </Script>
       </head>
       <body>
-        <a className="skip-link" href="#main">
+        <a className="skip-link" href="#main-content">
           Skip to main content
         </a>
         <SiteHeader />

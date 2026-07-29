@@ -29,7 +29,7 @@ export default function OutreachConfirmationClient() {
         {firstName}, your outreach request has been submitted in simulation mode. We did not store any personal data.
       </p>
 
-      <h3>What happens next</h3>
+      <h2>What happens next</h2>
 
       <div className="stack">
         <p>
