@@ -1,0 +1,490 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "a11y-inspect-mcp",
+          "version": "1.27.0",
+          "rules": [
+            {
+              "id": "react/heading-hierarchy",
+              "name": "react/heading-hierarchy",
+              "shortDescription": {
+                "text": "WCAG 1.3.1 — Adaptable"
+              },
+              "properties": {
+                "wcag_guideline": "1.3",
+                "wcag_criterion": "1.3.1"
+              }
+            },
+            {
+              "id": "css/contrast-wcag22-insufficient",
+              "name": "css/contrast-wcag22-insufficient",
+              "shortDescription": {
+                "text": "WCAG 1.4.3 — Distinguishable"
+              },
+              "properties": {
+                "wcag_guideline": "1.4",
+                "wcag_criterion": "1.4.3"
+              }
+            },
+            {
+              "id": "css/contrast-apca-insufficient",
+              "name": "css/contrast-apca-insufficient",
+              "shortDescription": {
+                "text": "WCAG 1.4.3 — Distinguishable"
+              },
+              "properties": {
+                "wcag_guideline": "1.4",
+                "wcag_criterion": "1.4.3"
+              }
+            },
+            {
+              "id": "react/invalid-html-lang",
+              "name": "react/invalid-html-lang",
+              "shortDescription": {
+                "text": "WCAG 3.1.1 — Readable"
+              },
+              "properties": {
+                "wcag_guideline": "3.1",
+                "wcag_criterion": "3.1.1"
+              }
+            },
+            {
+              "id": "react/no-noninteractive-tabindex",
+              "name": "react/no-noninteractive-tabindex",
+              "shortDescription": {
+                "text": "WCAG bp-tabindex"
+              },
+              "properties": {
+                "wcag_guideline": "best-practice",
+                "wcag_criterion": "bp-tabindex"
+              }
+            },
+            {
+              "id": "react/table-missing-headers",
+              "name": "react/table-missing-headers",
+              "shortDescription": {
+                "text": "WCAG 1.3.1 — Adaptable"
+              },
+              "properties": {
+                "wcag_guideline": "1.3",
+                "wcag_criterion": "1.3.1"
+              }
+            }
+          ]
+        }
+      },
+      "results": [
+        {
+          "ruleId": "react/heading-hierarchy",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Heading level skipped: <h4> appears after <h1> (line 42), skipping 2 level(s). Screen readers use heading levels to build a document outline."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/blog/%5Bslug%5D/page.jsx"
+                },
+                "region": {
+                  "startLine": 55,
+                  "endLine": 55
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "77cb77ca3fa8cf9a"
+          },
+          "properties": {
+            "severity": "medium",
+            "wcag_criterion": "1.3.1",
+            "fix_suggestion": "Use sequential heading levels without skipping. After <h1>, the next heading should be <h2> or the same level or higher."
+          }
+        },
+        {
+          "ruleId": "react/heading-hierarchy",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Heading level skipped: <h5> appears after <h2> (line 32), skipping 2 level(s). Screen readers use heading levels to build a document outline."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/blog/page.jsx"
+                },
+                "region": {
+                  "startLine": 42,
+                  "endLine": 42
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "99f83e1f64a77de4"
+          },
+          "properties": {
+            "severity": "medium",
+            "wcag_criterion": "1.3.1",
+            "fix_suggestion": "Use sequential heading levels without skipping. After <h2>, the next heading should be <h3> or the same level or higher."
+          }
+        },
+        {
+          "ruleId": "react/heading-hierarchy",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Heading level skipped: <h4> appears after <h2> (line 114), skipping 1 level(s). Screen readers use heading levels to build a document outline."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/cart/CartClient.jsx"
+                },
+                "region": {
+                  "startLine": 125,
+                  "endLine": 125
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "78ce914d9e16a0fb"
+          },
+          "properties": {
+            "severity": "medium",
+            "wcag_criterion": "1.3.1",
+            "fix_suggestion": "Use sequential heading levels without skipping. After <h2>, the next heading should be <h3> or the same level or higher."
+          }
+        },
+        {
+          "ruleId": "css/contrast-wcag22-insufficient",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "Contrast ratio 3.45:1 is below the WCAG 2.2 AA minimum (4.5:1 for normal text)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 302,
+                  "endLine": 309
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "3c9b6d711169bf96"
+          },
+          "properties": {
+            "severity": "high",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Darken the foreground or lighten the background to raise the ratio above 4.5:1. Current: var(--accent-warm) → resolved on fallback: --surface."
+          }
+        },
+        {
+          "ruleId": "css/contrast-apca-insufficient",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 340,
+                  "endLine": 343
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "fe209e199305911a"
+          },
+          "properties": {
+            "severity": "low",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text."
+          }
+        },
+        {
+          "ruleId": "css/contrast-apca-insufficient",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 539,
+                  "endLine": 543
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "de3732de4210ce49"
+          },
+          "properties": {
+            "severity": "low",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text."
+          }
+        },
+        {
+          "ruleId": "css/contrast-apca-insufficient",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 564,
+                  "endLine": 568
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "bd3168dd666807da"
+          },
+          "properties": {
+            "severity": "low",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text."
+          }
+        },
+        {
+          "ruleId": "css/contrast-apca-insufficient",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 743,
+                  "endLine": 747
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "3f5c2d9f4cbe71cd"
+          },
+          "properties": {
+            "severity": "low",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text."
+          }
+        },
+        {
+          "ruleId": "css/contrast-apca-insufficient",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 774,
+                  "endLine": 778
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "3c20c6c7fc651eec"
+          },
+          "properties": {
+            "severity": "low",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text."
+          }
+        },
+        {
+          "ruleId": "css/contrast-apca-insufficient",
+          "ruleIndex": 2,
+          "level": "note",
+          "message": {
+            "text": "This pair passes WCAG 2.2 AA (7.70:1) but fails APCA Bronze (Lc -56.3), which underpins upcoming WCAG 3 contrast guidance."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/globals.css"
+                },
+                "region": {
+                  "startLine": 832,
+                  "endLine": 836
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "9c8acfd94fc08a2f"
+          },
+          "properties": {
+            "severity": "low",
+            "wcag_criterion": "1.4.3",
+            "fix_suggestion": "Increase perceptual contrast for var(--danger) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text."
+          }
+        },
+        {
+          "ruleId": "react/invalid-html-lang",
+          "ruleIndex": 3,
+          "level": "error",
+          "message": {
+            "text": "The <html> lang attribute is set to \"english\", which is not a valid language code. Use a BCP 47 language tag like \"en\" or \"fr\"."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/layout.jsx"
+                },
+                "region": {
+                  "startLine": 26,
+                  "endLine": 48
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "595d89fa9995afa7"
+          },
+          "properties": {
+            "severity": "high",
+            "wcag_criterion": "3.1.1",
+            "fix_suggestion": "Use a valid language code such as \"en\", \"fr\", \"de\", \"es\", \"zh\", etc. Example: <html lang=\"en\">."
+          }
+        },
+        {
+          "ruleId": "react/heading-hierarchy",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "Heading level skipped: <h3> appears after <h1> (line 27), skipping 1 level(s). Screen readers use heading levels to build a document outline."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/outreach-confirmation/OutreachConfirmationClient.jsx"
+                },
+                "region": {
+                  "startLine": 32,
+                  "endLine": 32
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "6e1f14668a7c80cf"
+          },
+          "properties": {
+            "severity": "medium",
+            "wcag_criterion": "1.3.1",
+            "fix_suggestion": "Use sequential heading levels without skipping. After <h1>, the next heading should be <h2> or the same level or higher."
+          }
+        },
+        {
+          "ruleId": "react/no-noninteractive-tabindex",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "This <div> element is non-interactive but has a tabIndex attribute without a role. This makes it focusable without giving assistive technologies context about its purpose."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/stats/StatsDashboard.jsx"
+                },
+                "region": {
+                  "startLine": 619,
+                  "endLine": 698
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "cb9df1722a588ff5"
+          },
+          "properties": {
+            "severity": "medium",
+            "wcag_criterion": "bp-tabindex",
+            "fix_suggestion": "Either add a role attribute (e.g., role=\"button\") if this element is intended to be interactive, or remove the tabIndex attribute if it should not be focusable."
+          }
+        },
+        {
+          "ruleId": "react/table-missing-headers",
+          "ruleIndex": 5,
+          "level": "warning",
+          "message": {
+            "text": "This table has <th> header cells without a scope attribute. The scope attribute clarifies whether a header applies to a column, row, or group."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "app/stats/StatsDashboard.jsx"
+                },
+                "region": {
+                  "startLine": 623,
+                  "endLine": 627
+                }
+              }
+            }
+          ],
+          "partialFingerprints": {
+            "findingId": "3a9c1aa78987174d"
+          },
+          "properties": {
+            "severity": "medium",
+            "wcag_criterion": "1.3.1",
+            "fix_suggestion": "Add a scope attribute to each header cell: <th scope=\"col\"> for column headers or <th scope=\"row\"> for row headers."
+          }
+        }
+      ]
+    }
+  ]
+}

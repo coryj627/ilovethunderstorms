@@ -1,0 +1,411 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-06-28T15:33:08.534Z",
+  "versions": {
+    "rule_engine": "1.27.0",
+    "matcher": "1.1.0"
+  },
+  "engine_churn": false,
+  "summary": {
+    "actionable_findings": 14,
+    "by_severity": {
+      "high": 2,
+      "medium": 6,
+      "low": 6
+    },
+    "new": 14,
+    "carried": 0,
+    "resolved": 0,
+    "preserved": 0,
+    "scanned_files": 21,
+    "skipped_files": 0
+  },
+  "findings": [
+    {
+      "id": "77cb77ca3fa8cf9a",
+      "rule_id": "react/heading-hierarchy",
+      "wcag_guideline": "1.3",
+      "wcag_guideline_name": "Adaptable",
+      "wcag_criterion": "1.3.1",
+      "severity": "medium",
+      "file_path": "app/blog/[slug]/page.jsx",
+      "line_start": 55,
+      "line_end": 55,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "        <h4 className=\"meta\">Filed under: Storm Journal</h4>",
+      "plain_language_explanation": "Heading level skipped: <h4> appears after <h1> (line 42), skipping 2 level(s). Screen readers use heading levels to build a document outline.",
+      "impact_description": "Users navigating by headings will encounter a gap in the document structure, making it harder to understand the page hierarchy and find content.",
+      "fix_suggestion": "Use sequential heading levels without skipping. After <h1>, the next heading should be <h2> or the same level or higher.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 — 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "source": "MDN — Heading elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements"
+        }
+      ]
+    },
+    {
+      "id": "99f83e1f64a77de4",
+      "rule_id": "react/heading-hierarchy",
+      "wcag_guideline": "1.3",
+      "wcag_guideline_name": "Adaptable",
+      "wcag_criterion": "1.3.1",
+      "severity": "medium",
+      "file_path": "app/blog/page.jsx",
+      "line_start": 42,
+      "line_end": 42,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "              <h5>{title}</h5>",
+      "plain_language_explanation": "Heading level skipped: <h5> appears after <h2> (line 32), skipping 2 level(s). Screen readers use heading levels to build a document outline.",
+      "impact_description": "Users navigating by headings will encounter a gap in the document structure, making it harder to understand the page hierarchy and find content.",
+      "fix_suggestion": "Use sequential heading levels without skipping. After <h2>, the next heading should be <h3> or the same level or higher.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 — 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "source": "MDN — Heading elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements"
+        }
+      ]
+    },
+    {
+      "id": "78ce914d9e16a0fb",
+      "rule_id": "react/heading-hierarchy",
+      "wcag_guideline": "1.3",
+      "wcag_guideline_name": "Adaptable",
+      "wcag_criterion": "1.3.1",
+      "severity": "medium",
+      "file_path": "app/cart/CartClient.jsx",
+      "line_start": 125,
+      "line_end": 125,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "                    <h4>{item.name}</h4>",
+      "plain_language_explanation": "Heading level skipped: <h4> appears after <h2> (line 114), skipping 1 level(s). Screen readers use heading levels to build a document outline.",
+      "impact_description": "Users navigating by headings will encounter a gap in the document structure, making it harder to understand the page hierarchy and find content.",
+      "fix_suggestion": "Use sequential heading levels without skipping. After <h2>, the next heading should be <h3> or the same level or higher.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 — 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "source": "MDN — Heading elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements"
+        }
+      ]
+    },
+    {
+      "id": "3c9b6d711169bf96",
+      "rule_id": "css/contrast-wcag22-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "high",
+      "file_path": "app/globals.css",
+      "line_start": 302,
+      "line_end": 309,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".kicker {\n  text-transform: uppercase;\n  letter-spacing: 0.08em;\n  font-size: 0.82rem;\n  font-weight: 700;\n  color: var(--accent-warm);\n  margin: 0 0 0.4rem;\n}",
+      "plain_language_explanation": "Contrast ratio 3.45:1 is below the WCAG 2.2 AA minimum (4.5:1 for normal text).",
+      "impact_description": "Users with low vision may have difficulty reading this text against its background.",
+      "fix_suggestion": "Darken the foreground or lighten the background to raise the ratio above 4.5:1. Current: var(--accent-warm) → resolved on fallback: --surface.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 — 1.4.3 Contrast (Minimum)",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html"
+        }
+      ]
+    },
+    {
+      "id": "fe209e199305911a",
+      "rule_id": "css/contrast-apca-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "low",
+      "file_path": "app/globals.css",
+      "line_start": 340,
+      "line_end": 343,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".hero p {\n  font-size: 1.1rem;\n  color: var(--muted);\n}",
+      "plain_language_explanation": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance.",
+      "impact_description": "APCA is the contrast algorithm in WCAG 3 drafts and better models perceptual contrast than WCAG 2. Failures here are forward-looking.",
+      "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text.",
+      "fix_references": [
+        {
+          "source": "APCA (WCAG 3 draft contrast)",
+          "url": "https://github.com/Myndex/apca-w3"
+        },
+        {
+          "source": "W3C WCAG 3 drafts",
+          "url": "https://www.w3.org/TR/wcag-3.0/"
+        }
+      ]
+    },
+    {
+      "id": "de3732de4210ce49",
+      "rule_id": "css/contrast-apca-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "low",
+      "file_path": "app/globals.css",
+      "line_start": 539,
+      "line_end": 543,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".hint {\n  margin: 0;\n  font-size: 0.9rem;\n  color: var(--muted);\n}",
+      "plain_language_explanation": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance.",
+      "impact_description": "APCA is the contrast algorithm in WCAG 3 drafts and better models perceptual contrast than WCAG 2. Failures here are forward-looking.",
+      "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text.",
+      "fix_references": [
+        {
+          "source": "APCA (WCAG 3 draft contrast)",
+          "url": "https://github.com/Myndex/apca-w3"
+        },
+        {
+          "source": "W3C WCAG 3 drafts",
+          "url": "https://www.w3.org/TR/wcag-3.0/"
+        }
+      ]
+    },
+    {
+      "id": "bd3168dd666807da",
+      "rule_id": "css/contrast-apca-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "low",
+      "file_path": "app/globals.css",
+      "line_start": 564,
+      "line_end": 568,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".chart-caption {\n  margin: 0.6rem 0 0;\n  font-size: 0.92rem;\n  color: var(--muted);\n}",
+      "plain_language_explanation": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance.",
+      "impact_description": "APCA is the contrast algorithm in WCAG 3 drafts and better models perceptual contrast than WCAG 2. Failures here are forward-looking.",
+      "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text.",
+      "fix_references": [
+        {
+          "source": "APCA (WCAG 3 draft contrast)",
+          "url": "https://github.com/Myndex/apca-w3"
+        },
+        {
+          "source": "W3C WCAG 3 drafts",
+          "url": "https://www.w3.org/TR/wcag-3.0/"
+        }
+      ]
+    },
+    {
+      "id": "3f5c2d9f4cbe71cd",
+      "rule_id": "css/contrast-apca-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "low",
+      "file_path": "app/globals.css",
+      "line_start": 743,
+      "line_end": 747,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".small {\n  font-size: 0.92rem;\n  color: var(--muted);\n  margin: 0;\n}",
+      "plain_language_explanation": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance.",
+      "impact_description": "APCA is the contrast algorithm in WCAG 3 drafts and better models perceptual contrast than WCAG 2. Failures here are forward-looking.",
+      "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text.",
+      "fix_references": [
+        {
+          "source": "APCA (WCAG 3 draft contrast)",
+          "url": "https://github.com/Myndex/apca-w3"
+        },
+        {
+          "source": "W3C WCAG 3 drafts",
+          "url": "https://www.w3.org/TR/wcag-3.0/"
+        }
+      ]
+    },
+    {
+      "id": "3c20c6c7fc651eec",
+      "rule_id": "css/contrast-apca-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "low",
+      "file_path": "app/globals.css",
+      "line_start": 774,
+      "line_end": 778,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".blog-post .meta {\n  color: var(--muted);\n  font-size: 0.9rem;\n  margin: 0;\n}",
+      "plain_language_explanation": "This pair passes WCAG 2.2 AA (9.54:1) but fails APCA Bronze (Lc -66.8), which underpins upcoming WCAG 3 contrast guidance.",
+      "impact_description": "APCA is the contrast algorithm in WCAG 3 drafts and better models perceptual contrast than WCAG 2. Failures here are forward-looking.",
+      "fix_suggestion": "Increase perceptual contrast for var(--muted) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text.",
+      "fix_references": [
+        {
+          "source": "APCA (WCAG 3 draft contrast)",
+          "url": "https://github.com/Myndex/apca-w3"
+        },
+        {
+          "source": "W3C WCAG 3 drafts",
+          "url": "https://www.w3.org/TR/wcag-3.0/"
+        }
+      ]
+    },
+    {
+      "id": "9c8acfd94fc08a2f",
+      "rule_id": "css/contrast-apca-insufficient",
+      "wcag_guideline": "1.4",
+      "wcag_guideline_name": "Distinguishable",
+      "wcag_criterion": "1.4.3",
+      "severity": "low",
+      "file_path": "app/globals.css",
+      "line_start": 832,
+      "line_end": 836,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": ".error {\n  color: var(--danger);\n  font-size: 0.92rem;\n  margin: 0;\n}",
+      "plain_language_explanation": "This pair passes WCAG 2.2 AA (7.70:1) but fails APCA Bronze (Lc -56.3), which underpins upcoming WCAG 3 contrast guidance.",
+      "impact_description": "APCA is the contrast algorithm in WCAG 3 drafts and better models perceptual contrast than WCAG 2. Failures here are forward-looking.",
+      "fix_suggestion": "Increase perceptual contrast for var(--danger) → resolved on fallback: --surface. APCA Bronze targets |Lc| ≥ 75 for normal body text.",
+      "fix_references": [
+        {
+          "source": "APCA (WCAG 3 draft contrast)",
+          "url": "https://github.com/Myndex/apca-w3"
+        },
+        {
+          "source": "W3C WCAG 3 drafts",
+          "url": "https://www.w3.org/TR/wcag-3.0/"
+        }
+      ]
+    },
+    {
+      "id": "595d89fa9995afa7",
+      "rule_id": "react/invalid-html-lang",
+      "wcag_guideline": "3.1",
+      "wcag_guideline_name": "Readable",
+      "wcag_criterion": "3.1.1",
+      "severity": "high",
+      "file_path": "app/layout.jsx",
+      "line_start": 26,
+      "line_end": 48,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "    <html lang=\"english\" suppressHydrationWarning className={`${headingFont.variable} ${bodyFont.variable}`}>\n      <head>\n        <Script src=\"https://www.googletagmanager.com/gtag/js?id=G-3PGMXDRT12\" strategy=\"afterInteractive\" />\n        <Script id=\"google-analytics\" strategy=\"afterInteractive\">\n          {`\n            window.dataLayer = window.dataLayer || [];\n            function gtag(){dataLayer.push(arguments);}\n            gtag('js', new Date());\n            gtag('config', 'G-3PGMXDRT12');\n          `}\n        </Script>\n      </head>\n      <body>\n        <a className=\"skip-link\" href=\"#main\">\n          Skip to main content\n        </a>\n        <SiteHeader />\n        <main id=\"main-content\" className=\"site-main\">\n          {children}\n        </main>\n        <SiteFooter />\n      </body>\n    </html>",
+      "plain_language_explanation": "The <html> lang attribute is set to \"english\", which is not a valid language code. Use a BCP 47 language tag like \"en\" or \"fr\".",
+      "impact_description": "Screen readers will not be able to determine the correct language, leading to incorrect pronunciation.",
+      "fix_suggestion": "Use a valid language code such as \"en\", \"fr\", \"de\", \"es\", \"zh\", etc. Example: <html lang=\"en\">.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 - 3.1.1 Language of Page",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html"
+        }
+      ]
+    },
+    {
+      "id": "6e1f14668a7c80cf",
+      "rule_id": "react/heading-hierarchy",
+      "wcag_guideline": "1.3",
+      "wcag_guideline_name": "Adaptable",
+      "wcag_criterion": "1.3.1",
+      "severity": "medium",
+      "file_path": "app/outreach-confirmation/OutreachConfirmationClient.jsx",
+      "line_start": 32,
+      "line_end": 32,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "      <h3>What happens next</h3>",
+      "plain_language_explanation": "Heading level skipped: <h3> appears after <h1> (line 27), skipping 1 level(s). Screen readers use heading levels to build a document outline.",
+      "impact_description": "Users navigating by headings will encounter a gap in the document structure, making it harder to understand the page hierarchy and find content.",
+      "fix_suggestion": "Use sequential heading levels without skipping. After <h1>, the next heading should be <h2> or the same level or higher.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 — 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "source": "MDN — Heading elements",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/Heading_Elements"
+        }
+      ]
+    },
+    {
+      "id": "cb9df1722a588ff5",
+      "rule_id": "react/no-noninteractive-tabindex",
+      "wcag_guideline": "best-practice",
+      "wcag_guideline_name": null,
+      "wcag_criterion": "bp-tabindex",
+      "severity": "medium",
+      "file_path": "app/stats/StatsDashboard.jsx",
+      "line_start": 619,
+      "line_end": 698,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "        <div className=\"table-wrap\" tabIndex=\"0\">\n          <table>\n            <thead>\n              <tr>\n                <th aria-sort={ariaSort(\"name\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"name\")}>\n                    Storm\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"startDate\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"startDate\")}>\n                    Start date\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"region\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"region\")}>\n                    Region\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"states\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"states\")}>\n                    States\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"peakRainfallIn\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"peakRainfallIn\")}>\n                    Peak rainfall (in)\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"peakBrightnessLux\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"peakBrightnessLux\")}>\n                    Peak brightness (lux)\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"lightningStrikes\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"lightningStrikes\")}>\n                    Lightning strikes\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"peopleStruck\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"peopleStruck\")}>\n                    People struck\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"areaSqMiles\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"areaSqMiles\")}>\n                    Impact area (sq mi)\n                  </button>\n                </th>\n                <th aria-sort={ariaSort(\"sourceType\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"sourceType\")}>\n                    Source\n                  </button>\n                </th>\n              </tr>\n            </thead>\n            <tbody>\n              {filteredStorms.length ? (\n                filteredStorms.map((storm) => (\n                  <tr key={storm.id}>\n                    <td>{storm.name}</td>\n                    <td>{storm.startDate}</td>\n                    <td>{storm.region}</td>\n                    <td>{(storm.states || []).join(\", \")}</td>\n                    <td>{formatOne.format(storm.peakRainfallIn ?? 0)}</td>\n                    <td>{formatNum.format(storm.peakBrightnessLux ?? 0)}</td>\n                    <td>{formatNum.format(storm.lightningStrikes ?? 0)}</td>\n                    <td>{formatNum.format(storm.peopleStruck ?? 0)}</td>\n                    <td>{formatNum.format(storm.areaSqMiles ?? 0)}</td>\n                    <td>{storm.sourceType}</td>\n                  </tr>\n                ))\n              ) : (\n                <tr>\n                  <td colSpan=\"10\">No storms match your filters. Try reducing rainfall or lightning thresholds.</td>\n                </tr>\n              )}\n            </tbody>\n          </table>\n        </div>",
+      "plain_language_explanation": "This <div> element is non-interactive but has a tabIndex attribute without a role. This makes it focusable without giving assistive technologies context about its purpose.",
+      "impact_description": "Keyboard users will tab to this element but have no indication of what it does. Screen readers may announce it without any meaningful role information.",
+      "fix_suggestion": "Either add a role attribute (e.g., role=\"button\") if this element is intended to be interactive, or remove the tabIndex attribute if it should not be focusable.",
+      "fix_references": [
+        {
+          "source": "MDN - tabindex",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Global_attributes/tabindex"
+        }
+      ]
+    },
+    {
+      "id": "3a9c1aa78987174d",
+      "rule_id": "react/table-missing-headers",
+      "wcag_guideline": "1.3",
+      "wcag_guideline_name": "Adaptable",
+      "wcag_criterion": "1.3.1",
+      "severity": "medium",
+      "file_path": "app/stats/StatsDashboard.jsx",
+      "line_start": 623,
+      "line_end": 627,
+      "review_status": "actionable",
+      "classification": "new",
+      "code_snippet": "                <th aria-sort={ariaSort(\"name\")}>\n                  <button type=\"button\" onClick={() => onTableSort(\"name\")}>\n                    Storm\n                  </button>\n                </th>",
+      "plain_language_explanation": "This table has <th> header cells without a scope attribute. The scope attribute clarifies whether a header applies to a column, row, or group.",
+      "impact_description": "Without scope attributes, screen readers may incorrectly associate data cells with headers, especially in complex tables.",
+      "fix_suggestion": "Add a scope attribute to each header cell: <th scope=\"col\"> for column headers or <th scope=\"row\"> for row headers.",
+      "fix_references": [
+        {
+          "source": "WCAG 2.2 — 1.3.1 Info and Relationships",
+          "url": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html"
+        },
+        {
+          "source": "MDN — th scope attribute",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/th#scope"
+        }
+      ]
+    }
+  ],
+  "resolved": [],
+  "preserved": [],
+  "skipped_files": [],
+  "scan_health": {
+    "too_large": 0,
+    "timed_out": 0,
+    "parse_failed": 0,
+    "read_failed": 0,
+    "stat_failed": 0,
+    "parse_recovered": 0,
+    "templating_unsupported": 0
+  },
+  "coverage_scope": [],
+  "coverage_caveats": [],
+  "contrast_diagnostics": [],
+  "artifacts": {
+    "json": ".a11y/reports/latest.json",
+    "sarif": ".a11y/reports/latest.sarif",
+    "markdown": ".a11y/a11y.md"
+  }
+}
