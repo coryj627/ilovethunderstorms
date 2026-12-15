@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { SHOP_PRODUCTS } from "@/data/shopProducts";
-import { normalizeCart, readCartFromStorage, writeCartToStorage } from "@/lib/cartStorage";
+import { useStoredCart } from "@/lib/useStoredCart";
 
 const storageKey = "ilts-cart";
 const formatCurrency = new Intl.NumberFormat("en-US", {
@@ -21,24 +21,10 @@ const productIds = new Set(SHOP_PRODUCTS.map((product) => product.id));
 const productsById = Object.fromEntries(SHOP_PRODUCTS.map((product) => [product.id, product]));
 
 export default function ShopClient() {
-  const [cart, setCart] = useState({});
+  const [cart, setCart] = useStoredCart(storageKey, productIds);
   const [quantities, setQuantities] = useState(initialQuantities);
   const [isPopoverOpen, setIsPopoverOpen] = useState(false);
   const popoverRef = useRef(null);
-  const hasHydratedRef = useRef(false);
-
-  useLayoutEffect(() => {
-    setCart(readCartFromStorage(storageKey, productIds));
-    hasHydratedRef.current = true;
-  }, []);
-
-  useEffect(() => {
-    if (!hasHydratedRef.current) {
-      return;
-    }
-
-    writeCartToStorage(storageKey, normalizeCart(cart, productIds));
-  }, [cart]);
 
   const cartItems = useMemo(() => {
     return Object.entries(cart)

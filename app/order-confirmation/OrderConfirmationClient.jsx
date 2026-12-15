@@ -1,12 +1,15 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, use, useEffect, useState } from "react";
+import { browser } from "react-dom";
 
 const formatCurrency = new Intl.NumberFormat("en-US", {
   style: "currency",
   currency: "USD"
 });
+
+const previewStorageKey = "ilts-order-preview";
 
 const normalizePreview = (rawPreview) => {
   if (!rawPreview || typeof rawPreview !== "object" || !Array.isArray(rawPreview.items)) {
@@ -29,23 +32,72 @@ const normalizePreview = (rawPreview) => {
   };
 };
 
-export default function OrderConfirmationClient() {
-  const [preview, setPreview] = useState(null);
-  const [resolved, setResolved] = useState(false);
+// Reads the demo order handed over by the cart checkout. sessionStorage only exists
+// in the browser, so this runs in a lazy state initializer of a browser-only component.
+const readStoredPreview = () => {
+  try {
+    const raw = sessionStorage.getItem(previewStorageKey);
+    const parsed = raw ? JSON.parse(raw) : null;
+    return { preview: normalizePreview(parsed), consumed: true };
+  } catch {
+    return { preview: null, consumed: false };
+  }
+};
+
+function OrderDetails() {
+  use(browser("The demo order preview is stored in sessionStorage."));
+  const [{ preview, consumed }] = useState(readStoredPreview);
 
   useEffect(() => {
-    try {
-      const raw = sessionStorage.getItem("ilts-order-preview");
-      const parsed = raw ? JSON.parse(raw) : null;
-      setPreview(normalizePreview(parsed));
-      sessionStorage.removeItem("ilts-order-preview");
-    } catch {
-      setPreview(null);
-    } finally {
-      setResolved(true);
+    if (!consumed) {
+      return;
     }
-  }, []);
 
+    try {
+      sessionStorage.removeItem(previewStorageKey);
+    } catch {
+      // Storage unavailable; nothing to clean up.
+    }
+  }, [consumed]);
+
+  return preview ? (
+    <div className="stack">
+      <p>
+        <strong>Order ID:</strong> {preview.orderId}
+      </p>
+      <p>
+        <strong>Estimated dispatch:</strong> within 3 to 5 metaphorical rain clouds.
+      </p>
+      <p>
+        <strong>Items:</strong>
+      </p>
+      <div style={{ maxHeight: '60px', overflow: 'auto' }}>
+        <ul className="order-list">
+          {preview.items.map((item) => (
+            <li key={item.id}>
+              {item.qty} × {item.name} ({formatCurrency.format(item.lineTotal)})
+            </li>
+          ))}
+        </ul>
+      </div>
+      <p>
+        <strong>Total:</strong> {formatCurrency.format(preview.total || 0)}
+      </p>
+    </div>
+  ) : (
+    <div className="stack">
+      <p>
+        <strong>Order ID:</strong> No active cart
+      </p>
+      <p>It looks like you landed here directly. Visit the shop to place a demo order.</p>
+      <p>
+        <strong>Total:</strong> $0.00
+      </p>
+    </div>
+  );
+}
+
+export default function OrderConfirmationClient() {
   return (
     <article className="panel success-panel">
       <p className="kicker">Checkout complete</p>
@@ -55,43 +107,9 @@ export default function OrderConfirmationClient() {
         storage happened.
       </p>
 
-      {!resolved ? (
-        <p>Loading order details...</p>
-      ) : preview ? (
-        <div className="stack">
-          <p>
-            <strong>Order ID:</strong> {preview.orderId}
-          </p>
-          <p>
-            <strong>Estimated dispatch:</strong> within 3 to 5 metaphorical rain clouds.
-          </p>
-          <p>
-            <strong>Items:</strong>
-          </p>
-          <div style={{ maxHeight: '60px', overflow: 'auto' }}>
-            <ul className="order-list">
-              {preview.items.map((item) => (
-                <li key={item.id}>
-                  {item.qty} × {item.name} ({formatCurrency.format(item.lineTotal)})
-                </li>
-              ))}
-            </ul>
-          </div>
-          <p>
-            <strong>Total:</strong> {formatCurrency.format(preview.total || 0)}
-          </p>
-        </div>
-      ) : (
-        <div className="stack">
-          <p>
-            <strong>Order ID:</strong> No active cart
-          </p>
-          <p>It looks like you landed here directly. Visit the shop to place a demo order.</p>
-          <p>
-            <strong>Total:</strong> $0.00
-          </p>
-        </div>
-      )}
+      <Suspense fallback={<p>Loading order details...</p>}>
+        <OrderDetails />
+      </Suspense>
 
       <hr />
 

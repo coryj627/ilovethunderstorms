@@ -2,14 +2,10 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useMemo } from "react";
 import { SHOP_PRODUCTS } from "@/data/shopProducts";
-import {
-  createDemoOrderId,
-  normalizeCart,
-  readCartFromStorage,
-  writeCartToStorage
-} from "@/lib/cartStorage";
+import { createDemoOrderId } from "@/lib/cartStorage";
+import { useStoredCart } from "@/lib/useStoredCart";
 
 const storageKey = "ilts-cart";
 const formatCurrency = new Intl.NumberFormat("en-US", {
@@ -22,21 +18,7 @@ const productsById = Object.fromEntries(SHOP_PRODUCTS.map((product) => [product.
 
 export default function CartClient() {
   const router = useRouter();
-  const [cart, setCart] = useState({});
-  const hasHydratedRef = useRef(false);
-
-  useLayoutEffect(() => {
-    setCart(readCartFromStorage(storageKey, productIds));
-    hasHydratedRef.current = true;
-  }, []);
-
-  useEffect(() => {
-    if (!hasHydratedRef.current) {
-      return;
-    }
-
-    writeCartToStorage(storageKey, normalizeCart(cart, productIds));
-  }, [cart]);
+  const [cart, setCart] = useStoredCart(storageKey, productIds);
 
   const cartItems = useMemo(() => {
     return Object.entries(cart)
