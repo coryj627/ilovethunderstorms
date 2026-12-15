@@ -75,6 +75,37 @@ const compareBy = (a, b, key, direction) => {
   return direction === "asc" ? result : -result;
 };
 
+// Fetches live storm data for a year, falling back to simulated data on any failure.
+const fetchLiveStats = async (yearToLoad, forceRefresh) => {
+  try {
+    const response = await fetch(`/api/stats?year=${yearToLoad}${forceRefresh ? "&refresh=1" : ""}`, {
+      headers: {
+        Accept: "application/json"
+      }
+    });
+
+    if (!response.ok) {
+      throw new Error(`API responded ${response.status}`);
+    }
+
+    const payload = await response.json();
+
+    return {
+      storms: Array.isArray(payload.storms) && payload.storms.length ? payload.storms : STORM_DATA,
+      meta: payload.meta || defaultMeta
+    };
+  } catch (error) {
+    return {
+      storms: STORM_DATA,
+      meta: {
+        ...defaultMeta,
+        coverageYear: yearToLoad,
+        note: `Live data unavailable, using simulated fallback. Reason: ${error.message}`
+      }
+    };
+  }
+};
+
 export default function StatsDashboard() {
   const earliestYear = 2020;
   const currentYear = new Date().getUTCFullYear();
@@ -86,7 +117,10 @@ export default function StatsDashboard() {
   const [activeSort, setActiveSort] = useState(defaultSort);
   const [stormsData, setStormsData] = useState(STORM_DATA);
   const [dataMeta, setDataMeta] = useState(defaultMeta);
-  const [loadingLiveData, setLoadingLiveData] = useState(true);
+  // Year whose latest request has settled, and whether a manual refresh is in flight.
+  // Loading is derived from these so the fetch effect never sets state synchronously.
+  const [loadedYear, setLoadedYear] = useState(null);
+  const [refreshingLiveData, setRefreshingLiveData] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   // Tracks the latest fetch request so stale responses cannot overwrite fresh state.
   const requestVersionRef = useRef(0);
@@ -98,6 +132,8 @@ export default function StatsDashboard() {
     }
     return latestSelectableYear;
   }, [searchParams, earliestYear, latestSelectableYear]);
+
+  const loadingLiveData = refreshingLiveData || loadedYear !== selectedYear;
 
   const availableYears = useMemo(() => {
     const years = [];
@@ -113,50 +149,20 @@ export default function StatsDashboard() {
     router.replace(`${pathname}?${params.toString()}`, { scroll: false });
   };
 
-  const loadLiveData = useCallback(async (yearToLoad, { forceRefresh = false } = {}) => {
+  const loadLiveData = useCallback((yearToLoad, { forceRefresh = false } = {}) => {
     const requestVersion = requestVersionRef.current + 1;
     requestVersionRef.current = requestVersion;
-    setLoadingLiveData(true);
 
-    try {
-      const response = await fetch(`/api/stats?year=${yearToLoad}${forceRefresh ? "&refresh=1" : ""}`, {
-        headers: {
-          Accept: "application/json"
-        }
-      });
-
-      if (!response.ok) {
-        throw new Error(`API responded ${response.status}`);
-      }
-
-      const payload = await response.json();
+    return fetchLiveStats(yearToLoad, forceRefresh).then(({ storms, meta }) => {
       if (requestVersion !== requestVersionRef.current) {
         return;
       }
 
-      if (Array.isArray(payload.storms) && payload.storms.length) {
-        setStormsData(payload.storms);
-      } else {
-        setStormsData(STORM_DATA);
-      }
-
-      setDataMeta(payload.meta || defaultMeta);
-    } catch (error) {
-      if (requestVersion !== requestVersionRef.current) {
-        return;
-      }
-
-      setStormsData(STORM_DATA);
-      setDataMeta({
-        ...defaultMeta,
-        coverageYear: yearToLoad,
-        note: `Live data unavailable, using simulated fallback. Reason: ${error.message}`
-      });
-    } finally {
-      if (requestVersion === requestVersionRef.current) {
-        setLoadingLiveData(false);
-      }
-    }
+      setStormsData(storms);
+      setDataMeta(meta);
+      setLoadedYear(yearToLoad);
+      setRefreshingLiveData(false);
+    });
   }, []);
 
   useEffect(() => {
@@ -302,7 +308,10 @@ export default function StatsDashboard() {
             <button
               type="button"
               className="secondary"
-              onClick={() => loadLiveData(selectedYear, { forceRefresh: true })}
+              onClick={() => {
+                setRefreshingLiveData(true);
+                loadLiveData(selectedYear, { forceRefresh: true });
+              }}
               disabled={loadingLiveData}
             >
               {loadingLiveData ? "Refreshing..." : "Refresh live data"}
